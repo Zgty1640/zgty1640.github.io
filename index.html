@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ===== SEO：以后公开托管后，搜索引擎靠这些信息收录 ===== -->
+  <title>我的个人主页</title>
+  <meta name="description" content="这是我的个人主页，记录我的爱好、折腾和一些小工具。" />
+  <meta name="keywords" content="个人主页, 爱好, 折腾记录" />
+  <meta name="theme-color" content="#1e293b" />
+  <meta property="og:title" content="我的个人主页" />
+  <meta property="og:description" content="这是我的个人主页，记录我的爱好、折腾和一些小工具。" />
+  <style>
+    /* ===== 主题变量 ===== */
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a5f;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== 顶部导航 ===== */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; max-width: 960px; margin: 0 auto;
+    }
+    .logo { font-weight: 700; font-size: 18px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .theme-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 14px;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== Hero ===== */
+    header.hero {
+      padding: 70px 0 40px; text-align: center;
+    }
+    .avatar {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: 700; color: #fff; margin: 0 auto 20px;
+    }
+    h1 { font-size: 32px; margin-bottom: 10px; }
+    .tagline { color: var(--muted); font-size: 17px; }
+    .clock { margin-top: 18px; font-size: 20px; font-variant-numeric: tabular-nums; color: var(--accent); }
+    .clock-date { color: var(--muted); font-size: 14px; }
+
+    /* ===== 卡片 ===== */
+    section { padding: 30px 0; }
+    .section-title { font-size: 22px; margin-bottom: 20px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 17px; margin-bottom: 14px; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    /* 待办清单 */
+    .todo-input-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .todo-input-row input {
+      flex: 1; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg); color: var(--text); font-size: 15px;
+    }
+    .todo-input-row button {
+      padding: 10px 16px; border: none; border-radius: 10px;
+      background: var(--accent); color: #fff; cursor: pointer; font-size: 15px;
+    }
+    .todo-list { list-style: none; }
+    .todo-list li {
+      display: flex; align-items: center; gap: 10px; padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .todo-list li:last-child { border-bottom: none; }
+    .todo-list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+    .todo-text { flex: 1; font-size: 15px; }
+    .todo-done .todo-text { text-decoration: line-through; color: var(--muted); }
+    .todo-del {
+      border: none; background: none; color: var(--muted); cursor: pointer; font-size: 16px;
+    }
+    .todo-del:hover { color: #ef4444; }
+    .empty-tip { color: var(--muted); font-size: 14px; padding: 8px 0; }
+
+    /* 座右铭 */
+    .quote-box {
+      background: var(--accent-soft); border-radius: 12px; padding: 18px;
+      font-size: 16px; margin-bottom: 14px; min-height: 52px;
+    }
+    .ghost-btn {
+      border: 1px solid var(--accent); color: var(--accent); background: none;
+      border-radius: 10px; padding: 8px 16px; cursor: pointer; font-size: 14px;
+    }
+
+    /* 计数 */
+    .count-num { font-size: 34px; font-weight: 700; color: var(--accent); }
+
+    /* 关于 */
+    .about-card p { font-size: 15px; color: var(--text); }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 13px;
+      padding: 30px 0 40px; border-top: 1px solid var(--border); margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">我的主页</div>
+      <div class="nav-links">
+        <a href="#home">首页</a>
+        <a href="#tools">小工具</a>
+        <a href="#about">关于</a>
+        <button class="theme-btn" id="themeToggle" type="button">🌙 深色</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="avatar">你</div>
+    <h1>你的昵称</h1>
+    <p class="tagline">这里放一句属于你的签名，比如：爱折腾电脑和手机的中学生。</p>
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="clock-date" id="clockDate"></div>
+  </header>
+
+  <section id="tools" class="wrap">
+    <h2 class="section-title">小工具</h2>
+    <div class="grid">
+
+      <!-- 待办清单 -->
+      <div class="card">
+        <h3>📝 我的待办清单</h3>
+        <div class="todo-input-row">
+          <input type="text" id="todoInput" placeholder="写点要做的事，回车添加" maxlength="60" />
+          <button type="button" id="todoAdd">添加</button>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+        <p class="empty-tip" id="todoEmpty" hidden>还没有待办，先加一条吧。</p>
+      </div>
+
+      <!-- 座右铭 -->
+      <div class="card">
+        <h3>💬 随机一句</h3>
+        <div class="quote-box" id="quoteBox">点下面按钮换一句。</div>
+        <button class="ghost-btn" type="button" id="quoteBtn">换一句</button>
+      </div>
+
+      <!-- 访问计数 -->
+      <div class="card">
+        <h3>👀 本站被访问次数</h3>
+        <p>这台设备上累计打开次数（保存在本地浏览器）：</p>
+        <div class="count-num" id="visitCount">0</div>
+      </div>
+
+      <!-- 主题说明卡片 -->
+      <div class="card">
+        <h3>🎨 外观切换</h3>
+        <p>点右上角的「🌙 深色 / ☀️ 浅色」可以切换主题，选择会自动记住。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <h2 class="section-title">关于我</h2>
+    <div class="card about-card">
+      <p>这里以后可以写：你喜欢的游戏、折腾过的数码设备、在学的东西……内容随时可以让我帮你改。</p>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> 你的昵称 · 用 HTML 做的个人主页
+  </footer>
+
+  <script>
+    /* ===== 主题切换 ===== */
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
+      localStorage.setItem('site_theme', theme);
+    }
+    const savedTheme = localStorage.getItem('site_theme')
+      || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    /* ===== 实时时钟 ===== */
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tickClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent =
+        pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+      const week = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
+      document.getElementById('clockDate').textContent =
+        now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · 星期' + week;
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    /* ===== 待办清单（localStorage 保存） ===== */
+    const todoInput = document.getElementById('todoInput');
+    const todoList = document.getElementById('todoList');
+    const todoEmpty = document.getElementById('todoEmpty');
+    let todos = JSON.parse(localStorage.getItem('site_todos') || '[]');
+
+    function saveTodos() { localStorage.setItem('site_todos', JSON.stringify(todos)); }
+
+    function renderTodos() {
+      todoList.innerHTML = '';
+      todoEmpty.hidden = todos.length > 0;
+      todos.forEach(function (item, idx) {
+        const li = document.createElement('li');
+        if (item.done) li.classList.add('todo-done');
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = item.done;
+        cb.addEventListener('change', function () {
+          todos[idx].done = cb.checked;
+          saveTodos(); renderTodos();
+        });
+
+        const span = document.createElement('span');
+        span.className = 'todo-text';
+        span.textContent = item.text;
+
+        const del = document.createElement('button');
+        del.className = 'todo-del';
+        del.textContent = '✕';
+        del.title = '删除';
+        del.addEventListener('click', function () {
+          todos.splice(idx, 1);
+          saveTodos(); renderTodos();
+        });
+
+        li.appendChild(cb); li.appendChild(span); li.appendChild(del);
+        todoList.appendChild(li);
+      });
+    }
+
+    function addTodo() {
+      const text = todoInput.value.trim();
+      if (!text) return;
+      todos.push({ text: text, done: false });
+      todoInput.value = '';
+      saveTodos(); renderTodos();
+    }
+    document.getElementById('todoAdd').addEventListener('click', addTodo);
+    todoInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') addTodo(); });
+    renderTodos();
+
+    /* ===== 随机座右铭 ===== */
+    const quotes = [
+      '慢慢来，比较快。',
+      '今天的折腾，都是明天的经验。',
+      '遇到问题先查资料，再动手。',
+      '保持好奇，保持折腾。',
+      '基础打牢，后面才学得动。',
+      '先完成，再完美。',
+      '遇到不会的很正常，弄懂它就好。'
+    ];
+    document.getElementById('quoteBtn').addEventListener('click', function () {
+      let q;
+      do { q = quotes[Math.floor(Math.random() * quotes.length)]; }
+      while (quotes.length > 1 && q === document.getElementById('quoteBox').textContent);
+      document.getElementById('quoteBox').textContent = q;
+    });
+
+    /* ===== 访问计数（本地） ===== */
+    let count = parseInt(localStorage.getItem('site_visit_count') || '0', 10);
+    count += 1;
+    localStorage.setItem('site_visit_count', String(count));
+    document.getElementById('visitCount').textContent = count;
+
+    /* ===== 页脚年份 ===== */
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
