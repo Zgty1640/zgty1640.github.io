@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的主页</title>
-  <meta name="description" content="我的个人主页：专注计时、待办、书签、备忘与常用工具。" />
-  <meta name="keywords" content="个人主页, 效率工具, 待办, 专注计时" />
+  <title>我的主页 · 应用导航</title>
+  <meta name="description" content="精选热门应用导航，分类查看社交、影音、游戏、工具、购物与阅读应用，一键前往官方下载。" />
+  <meta name="keywords" content="应用导航, 热门App, 应用下载, 手机软件" />
   <meta name="theme-color" content="#0b1020" />
-  <meta property="og:title" content="我的主页" />
-  <meta property="og:description" content="我的个人主页：专注计时、待办、书签、备忘与常用工具。" />
+  <meta property="og:title" content="我的主页 · 应用导航" />
+  <meta property="og:description" content="精选热门应用导航，一键前往官方下载。" />
   <style>
     /* ============ 主题变量 ============ */
     :root {
@@ -68,7 +68,7 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
     }
 
-    /* ============ 漂移光晕（玻璃下面要有东西可透） ============ */
+    /* ============ 漂移光晕 ============ */
     .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
     .aurora span {
       position: absolute; border-radius: 50%; filter: blur(100px);
@@ -102,20 +102,17 @@
       -webkit-backdrop-filter: blur(18px) saturate(150%) brightness(1.04);
       backdrop-filter: blur(18px) saturate(150%) brightness(1.04);
     }
-    /* 顶部静态高光，模拟玻璃边缘反光 */
     .glass::before {
       content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
       background: linear-gradient(180deg, var(--sheen), transparent 42%);
       opacity: 0.55;
     }
-    /* Chromium：叠加边缘折射波纹；Safari/Firefox 自动退回上面的毛玻璃 */
     @supports (backdrop-filter: url(#lg-refract)) {
       .glass {
         -webkit-backdrop-filter: blur(16px) saturate(160%) brightness(1.06) url(#lg-refract);
         backdrop-filter: blur(16px) saturate(160%) brightness(1.06) url(#lg-refract);
       }
     }
-    /* 跟随指针的镜面高光 */
     .glass::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
       background: radial-gradient(160px 160px at var(--mx, 30%) var(--my, 18%), rgba(255, 255, 255, 0.26), transparent 62%);
@@ -125,20 +122,13 @@
 
     /* ============ 顶栏 ============ */
     nav { position: sticky; top: 14px; z-index: 20; max-width: 1080px; margin: 14px auto 0; padding: 0 22px; }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 16px; border-radius: 999px;
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-radius: 999px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; letter-spacing: 0.01em; }
     .brand-mark {
       width: 24px; height: 24px; border-radius: 8px;
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(36, 87, 214, 0.28);
     }
-    .nav-links { display: flex; gap: 4px; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13.5px; padding: 7px 12px; border-radius: 999px; transition: background 0.2s, color 0.2s; }
-    .nav-links a:hover { color: var(--text); background: var(--chip); }
-
     .icon-btn {
       border: 1px solid var(--border); background: var(--chip); color: var(--text);
       border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 13.5px;
@@ -146,183 +136,105 @@
     }
     .icon-btn:hover { transform: translateY(-1px); background: var(--field); }
 
-    /* ============ 概览条 ============ */
-    .overview { margin-top: 22px; padding: 30px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
-    .greet { color: var(--accent); font-size: 13px; margin-bottom: 6px; letter-spacing: 0.06em; font-weight: 600; }
-    .clock { font-size: 46px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-    .clock-date { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
-    .stats { display: flex; gap: 12px; flex-wrap: wrap; }
-    .stat {
-      min-width: 120px; padding: 15px 17px; border-radius: 16px;
-      background: var(--chip); border: 1px solid var(--border);
+    /* ============ Hero ============ */
+    .hero { margin-top: 22px; padding: 34px 32px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ""; position: absolute; right: -70px; top: -70px; width: 260px; height: 260px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 65%);
+      pointer-events: none;
     }
-    .stat .label { color: var(--muted); font-size: 12px; letter-spacing: 0.03em; }
-    .stat .value { font-size: 23px; font-weight: 650; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .eyebrow { display: block; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+    .hero h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .hero p { color: var(--muted); font-size: 14.5px; margin-top: 10px; max-width: 560px; }
+    .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .hero-meta span {
+      font-size: 12.5px; padding: 6px 13px; border-radius: 999px;
+      background: var(--chip); border: 1px solid var(--border); color: var(--muted);
+    }
 
-    /* ============ 卡片网格 ============ */
-    section { padding: 34px 0 6px; }
+    section { padding: 30px 0 6px; }
     .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; padding: 0 4px; }
-    .eyebrow { display: block; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 5px; }
     .section-title { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
     .section-hint { color: var(--muted); font-size: 12.5px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; } .clock { font-size: 36px; }
-      .nav-inner { flex-wrap: wrap; gap: 8px; }
-      .nav-links { flex-wrap: wrap; }
-      .nav-links a { padding: 6px 10px; font-size: 13px; }
+
+    /* ============ 分类大图标墙 ============ */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 860px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 13px; } }
+    .cat-tile {
+      display: flex; align-items: center; gap: 16px; padding: 22px; cursor: pointer; text-align: left;
+      color: var(--text); width: 100%;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-
-    .card { padding: 22px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
-    .card:hover { transform: translateY(-4px); border-color: var(--hi); box-shadow: var(--shadow); }
-    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-    .card p { color: var(--muted); font-size: 13.5px; }
-
-    .field-input {
-      width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 14px;
-      background: var(--field); color: var(--text); font-size: 15px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    .cat-tile:hover { transform: translateY(-4px); border-color: var(--hi); box-shadow: var(--shadow); }
+    .cat-icon {
+      width: 58px; height: 58px; border-radius: 18px; flex: none; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 8px 18px rgba(16,40,90,0.18);
     }
-    .field-input::placeholder { color: var(--muted); }
-    .field-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
-
-    .row { display: flex; gap: 10px; min-width: 0; }
-    .row > * { flex: 1; min-width: 0; }
-
-    .btn-primary {
-      border: 1px solid transparent; border-radius: 14px; cursor: pointer; font-size: 14px;
-      background: var(--ink); color: var(--on-ink);
-      padding: 11px 16px; box-shadow: 0 10px 22px rgba(16, 24, 40, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      transition: transform 0.2s, filter 0.2s, box-shadow 0.2s; white-space: nowrap;
+    .cat-tile.c-blue .cat-icon { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+    .cat-tile.c-cyan .cat-icon { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+    .cat-tile.c-sky .cat-icon { background: linear-gradient(135deg, #0ea5e9, #7dd3fc); }
+    .cat-tile.c-teal .cat-icon { background: linear-gradient(135deg, #14b8a6, #5eead4); }
+    .cat-tile.c-green .cat-icon { background: linear-gradient(135deg, #10b981, #6ee7b7); }
+    .cat-tile.c-amber .cat-icon { background: linear-gradient(135deg, #f59e0b, #fcd34d); }
+    .cat-main { flex: 1; min-width: 0; }
+    .cat-name { font-size: 16px; font-weight: 650; }
+    .cat-desc { color: var(--muted); font-size: 12.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-count {
+      font-size: 12px; color: var(--muted); background: var(--chip); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px 10px; flex: none;
     }
-    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.07); }
-    .btn-ghost {
-      border: 1px solid var(--border); background: var(--chip); color: var(--text);
-      border-radius: 14px; padding: 11px 14px; cursor: pointer; font-size: 14px; transition: background 0.2s, transform 0.2s; white-space: nowrap;
+    .cat-arrow { color: var(--muted); flex: none; font-size: 17px; }
+
+    /* ============ 快捷网址（纯图标） ============ */
+    .quick-row { display: flex; gap: 14px; flex-wrap: wrap; padding: 22px 24px; }
+    .quick-icon {
+      width: 54px; height: 54px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      background: var(--field); border: 1px solid var(--border); overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s; text-decoration: none;
     }
-    .btn-ghost:hover { background: var(--field); transform: translateY(-1px); }
+    .quick-icon:hover { transform: translateY(-3px); border-color: var(--hi); }
+    .quick-icon img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
 
-    /* 待办 */
-    .todo-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .todo-list li { display: flex; align-items: center; gap: 10px; padding: 10px 6px; border-bottom: 1px solid var(--border); }
-    .todo-list li:last-child { border-bottom: none; }
-    .todo-list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
-    .todo-text { flex: 1; font-size: 14.5px; word-break: break-all; }
-    .todo-done .todo-text { text-decoration: line-through; color: var(--muted); }
-    .todo-del { border: none; background: none; color: var(--muted); cursor: pointer; width: 28px; height: 28px; border-radius: 9px; font-size: 15px; }
-    .todo-del:hover { color: #ef4444; background: var(--chip); }
-    .empty-tip { color: var(--muted); font-size: 13.5px; padding: 8px 6px; }
-
-    /* 专注计时 */
-    .pomo-time { font-size: 38px; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; margin: 6px 0 4px; }
-    .pomo-mode { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 14px; }
-    .pomo-bar { height: 6px; border-radius: 999px; background: var(--field); overflow: hidden; margin-bottom: 16px; }
-    .pomo-bar i { display: block; height: 100%; width: 100%; border-radius: 999px; background: var(--accent); transition: width 1s linear; }
-    .pomo-actions { display: flex; gap: 10px; }
-
-    /* 倒计时 */
-    .goal-days { font-size: 32px; font-weight: 650; margin: 6px 0 14px; }
-    .goal-fields { display: flex; flex-direction: column; gap: 10px; }
-
-    /* 书签 */
-    .book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; min-width: 0; }
-    .book-item {
-      display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 15px;
-      background: var(--field); border: 1px solid var(--border); text-decoration: none; color: var(--text);
-      min-width: 0; transition: transform 0.2s, background 0.2s;
-    }
-    .book-item:hover { transform: translateY(-2px); background: var(--chip); }
-    .book-letter {
-      width: 30px; height: 30px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center;
-      font-weight: 600; font-size: 14px; color: var(--accent); background: var(--soft);
-    }
-    .book-meta { flex: 1; min-width: 0; overflow: hidden; }
-    .book-name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .book-url { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .book-del { border: none; background: none; color: var(--muted); cursor: pointer; width: 26px; height: 26px; border-radius: 8px; }
-    .book-del:hover { color: #ef4444; background: var(--chip); }
-
-    /* 速记 */
-    .note-area {
-      width: 100%; min-height: 120px; resize: vertical; border: 1px solid var(--border); border-radius: 15px;
-      background: var(--field); color: var(--text); padding: 13px 14px; font-size: 14.5px; outline: none; line-height: 1.7;
-      font-family: inherit;
-    }
-    .note-area:focus { border-color: var(--accent); }
-    .note-meta { color: var(--muted); font-size: 12px; margin-top: 8px; }
-
-    /* 密码生成器 */
-    .pw-out {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
-      background: var(--field); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px;
-    }
-    .pw-out code { flex: 1; font-size: 16px; letter-spacing: 0.08em; word-break: break-all; font-family: ui-monospace, "SF Mono", Consolas, monospace; }
-    .pw-length { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .pw-length input[type="range"] { flex: 1; accent-color: var(--accent); }
-    .pw-length .num { min-width: 34px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .pw-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
-    .pw-opts label {
-      display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
-      padding: 9px 11px; border-radius: 12px; background: var(--chip); border: 1px solid var(--border); cursor: pointer;
-    }
-    .pw-opts input { accent-color: var(--accent); }
-    .pw-strength { height: 6px; border-radius: 999px; background: var(--field); overflow: hidden; margin-bottom: 6px; }
-    .pw-strength i { display: block; height: 100%; border-radius: 999px; width: 0; transition: width 0.25s, background 0.25s; }
-    .pw-strength-label { font-size: 12px; color: var(--muted); }
-
-    /* 搜索 */
-    .search-engine { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .search-engine button {
-      border: 1px solid var(--border); background: var(--chip); color: var(--muted); border-radius: 999px;
-      padding: 6px 13px; font-size: 13px; cursor: pointer; transition: all 0.2s;
-    }
-    .search-engine button.active { color: var(--on-ink); background: var(--ink); border-color: transparent; }
-
-    /* 引言 */
-    .quote-box { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 16px; font-size: 15px; min-height: 58px; margin-bottom: 14px; }
-
-    .about-card p { font-size: 14.5px; color: var(--text); }
-
-    /* ============ 热门应用 ============ */
-    .app-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .app-chips .chip {
-      border: 1px solid var(--border); background: var(--chip); color: var(--muted);
-      border-radius: 999px; padding: 7px 16px; font-size: 13.5px; cursor: pointer; transition: all 0.2s;
-    }
-    .app-chips .chip:hover { color: var(--text); background: var(--field); }
-    .app-chips .chip.active {
-      color: var(--on-ink); border-color: transparent;
-      background: var(--ink);
-      box-shadow: 0 6px 16px rgba(16, 24, 40, 0.18);
-    }
-    .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    @media (max-width: 1000px) { .app-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 700px) { .app-grid { grid-template-columns: repeat(2, 1fr); } }
-    .app-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
-    .app-card:hover { transform: translateY(-4px); border-color: var(--hi); box-shadow: var(--shadow); }
-    .app-top { display: flex; gap: 13px; align-items: center; }
+    /* ============ 分类详情列表 ============ */
+    .cat-head { display: flex; align-items: center; gap: 14px; margin: 6px 0 18px; }
+    .cat-head h2 { font-size: 24px; font-weight: 700; }
+    .cat-head .count-chip { font-size: 12.5px; color: var(--muted); background: var(--chip); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; }
+    .app-list { display: flex; flex-direction: column; gap: 14px; }
+    .app-row { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
+    .app-row:hover { border-color: var(--hi); }
     .app-icon {
-      width: 58px; height: 58px; border-radius: 16px; flex: none; object-fit: cover;
+      width: 56px; height: 56px; border-radius: 16px; flex: none; object-fit: cover;
       box-shadow: 0 6px 16px rgba(16, 24, 40, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
     }
     .app-main { min-width: 0; flex: 1; }
     .app-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .app-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-name { font-size: 15.5px; font-weight: 600; }
     .badge { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
     .badge.ios { background: var(--soft); color: var(--accent); border-color: transparent; }
     .badge.android { color: #2e9e6b; background: rgba(46, 158, 107, 0.12); border-color: transparent; }
     .app-meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
-    .app-desc { color: var(--muted); font-size: 12.5px; line-height: 1.55; flex: 1; }
+    .app-desc { color: var(--muted); font-size: 12.5px; line-height: 1.55; margin-top: 4px; }
     .app-btn {
-      margin-top: auto; text-align: center; text-decoration: none; border-radius: 12px;
-      padding: 9px 12px; font-size: 13.5px; font-weight: 500; color: var(--on-ink);
-      background: var(--ink);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: transform 0.2s, filter 0.2s;
+      flex: none; text-align: center; text-decoration: none; border-radius: 13px;
+      padding: 10px 18px; font-size: 13.5px; font-weight: 500; color: var(--on-ink);
+      background: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.2s, filter 0.2s; white-space: nowrap;
     }
     .app-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
+    .hidden { display: none !important; }
+
     footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 34px 0 42px; margin-top: 26px; }
+    footer .visit { margin-bottom: 6px; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 26px 22px; }
+      .hero h1 { font-size: 27px; }
+      .app-row { flex-wrap: wrap; }
+      .app-desc { flex: 1 1 100%; }
+      .app-btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -345,624 +257,220 @@
   <nav>
     <div class="nav-inner glass">
       <div class="brand"><span class="brand-mark"></span>我的主页</div>
-      <div class="nav-links">
-        <a href="#apps">热门应用</a>
-        <a href="#tools">效率工具</a>
-        <a href="#note">速记</a>
-        <a href="#about">关于</a>
-        <button class="icon-btn" id="themeToggle" type="button">🌙 深色</button>
-      </div>
+      <button class="icon-btn" id="themeToggle" type="button">🌙 深色</button>
     </div>
   </nav>
 
   <div class="wrap">
-    <!-- 概览条 -->
-    <div class="overview glass">
-      <div>
-        <div class="greet" id="greet">你好</div>
-        <div class="clock" id="clock">--:--:--</div>
-        <div class="clock-date" id="clockDate"></div>
+
+    <!-- ===== 首页：分类图标墙 + 快捷网址 ===== -->
+    <section id="viewHome">
+      <div class="hero glass">
+        <span class="eyebrow">App Portal</span>
+        <h1>热门应用导航</h1>
+        <p>按分类挑你常用的 App，点进去直接前往官方商店或官网下载，双端均可安装。</p>
+        <div class="hero-meta">
+          <span id="metaCount">26 款应用</span>
+          <span>6 大分类</span>
+          <span>官方正版跳转</span>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat"><div class="label">待办未完成</div><div class="value" id="statTodo">0</div></div>
-        <div class="stat"><div class="label">距目标</div><div class="value" id="statGoal">-- 天</div></div>
-        <div class="stat"><div class="label">访问次数</div><div class="value" id="visitCount">0</div></div>
-      </div>
-    </div>
 
-    <!-- 热门应用 -->
-    <section id="apps">
-      <div class="section-head">
-        <div><span class="eyebrow">Portal · Apps</span><div class="section-title">热门应用</div></div>
-        <div class="section-hint">点击「官方下载」前往正版应用商店或官网，双端均可安装</div>
-      </div>
-      <div class="app-chips" id="appChips">
-        <button type="button" class="chip active" data-cat="all">全部</button>
-        <button type="button" class="chip" data-cat="social">社交</button>
-        <button type="button" class="chip" data-cat="media">影音</button>
-        <button type="button" class="chip" data-cat="tool">工具</button>
-        <button type="button" class="chip" data-cat="game">游戏</button>
-      </div>
-      <div class="app-grid">
+      <section>
+        <div class="section-head">
+          <div><span class="eyebrow">Categories</span><div class="section-title">全部分类</div></div>
+          <div class="section-hint">点分类进入应用列表</div>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </section>
 
-        <article class="app-card glass" data-cat="social">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A16xbe5dXoO9x7x51EhcmRpQnkf" alt="微信" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">微信</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">社交聊天 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">国民级社交应用，聊天、语音视频、朋友圈、支付与小程序一应俱全，日常沟通离不开。</p>
-          <a class="app-btn" href="https://weixin.qq.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="social">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HIw5br7ZzorF9pxBya8cByZZnyL" alt="QQ" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">QQ</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">社交聊天 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">腾讯老牌即时通讯，聊天、群聊、文件传输、QQ 空间与丰富的个性化装扮，同学朋友常用。</p>
-          <a class="app-btn" href="https://im.qq.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="social">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LCi5bbl91o6WmhxzLKAcRKPYnie" alt="抖音" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">抖音</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">短视频 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">热门短视频平台，刷视频、看直播、拍同款，海量搞笑、知识与生活内容随时随地刷。</p>
-          <a class="app-btn" href="https://www.douyin.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="social">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CC1zbHb73o09pDxUdG5cweufnXe" alt="小红书" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">小红书</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">生活社区 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">潮流生活社区，穿搭、美食、旅行、好物攻略都能搜到，分享种草与踩雷经验的聚集地。</p>
-          <a class="app-btn" href="https://www.xiaohongshu.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="social">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UfR4bRfu4oQsZ0xhQfncmZPAnLb" alt="哔哩哔哩" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">哔哩哔哩</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">视频社区 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">年轻人聚集的视频社区，番剧、游戏、知识、鬼畜与 UP 主创作一应俱全，弹幕氛围浓厚。</p>
-          <a class="app-btn" href="https://www.bilibili.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="media">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DlXfbOki2oQAemxCeNEcXrkrnZb" alt="网易云音乐" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">网易云音乐</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">在线音乐 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">以乐评和推荐歌单见长的音乐平台，海量曲库、每日推荐与私人雷达，听歌看评论两不误。</p>
-          <a class="app-btn" href="https://music.163.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="tool">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KwkibtHwxoOCVzxlCkncSZlSnEc" alt="支付宝" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">支付宝</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">生活服务 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">生活服务与支付平台，付款、缴费、出行、外卖、理财一站搞定，日常消费离不开它。</p>
-          <a class="app-btn" href="https://www.alipay.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="tool">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DSN0bv2r7oIkm9xszmrcsO1GnKd" alt="高德地图" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">高德地图</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">导航出行 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">专业手机地图导航，驾车、步行、公交路线规划与实时路况，找地点、看路况出行必备。</p>
-          <a class="app-btn" href="https://www.amap.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="game">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FNFNbtMAjocYwsxT9jAco2rsnZW" alt="王者荣耀" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">王者荣耀</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">5v5 竞技 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">腾讯 5v5 公平竞技手游，海量英雄组队推塔，配合队友一波团战翻盘，随时随地开黑。</p>
-          <a class="app-btn" href="https://pvp.qq.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="game">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KLkLb0wX1oizZPxhqxJc45dbnSe" alt="和平精英" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">和平精英</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">战术射击 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">腾讯战术竞技射击手游，百人空投、实景战场，组队搜物资、刚枪决赛圈，体验吃鸡快感。</p>
-          <a class="app-btn" href="https://gp.qq.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="game">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N30AboyVPoQU0XxAkaEcwnUYnag" alt="我的世界" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">我的世界</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">沙盒建造 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">经典方块沙盒游戏，自由建造与探索，砍树挖矿、盖房子，单人冒险或和朋友联机都能玩。</p>
-          <a class="app-btn" href="https://mc.163.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-        <article class="app-card glass" data-cat="game">
-          <div class="app-top">
-            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NizIbliDYonO01x7B6nc5WRbnBf" alt="蛋仔派对" />
-            <div class="app-main">
-              <div class="app-name-row"><span class="app-name">蛋仔派对</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
-              <div class="app-meta">派对闯关 · 双端</div>
-            </div>
-          </div>
-          <p class="app-desc">网易潮玩派对游戏，圆滚滚蛋仔组队闯关，趣味地图、多人乱斗与 DIY 乐园，轻松又上头。</p>
-          <a class="app-btn" href="https://party.163.com/" target="_blank" rel="noopener">官方下载</a>
-        </article>
-
-      </div>
+      <section>
+        <div class="section-head">
+          <div><span class="eyebrow">Quick Links</span><div class="section-title">快捷网址</div></div>
+          <div class="section-hint">点图标直达对应网站</div>
+        </div>
+        <div class="quick-row glass" id="quickRow"></div>
+      </section>
     </section>
 
-    <!-- 效率工具 -->
-    <section id="tools">
-      <div class="section-head">
-        <div><span class="eyebrow">Tools · Workspace</span><div class="section-title">效率工具</div></div>
-        <div class="section-hint">数据只保存在这台设备的浏览器里</div>
+    <!-- ===== 分类详情：应用列表 ===== -->
+    <section id="viewCat" class="hidden">
+      <div class="cat-head">
+        <button class="icon-btn" id="backBtn" type="button">← 返回首页</button>
+        <h2 id="catTitle"></h2>
+        <span class="count-chip" id="catCount"></span>
       </div>
-      <div class="grid">
-
-        <!-- 待办清单 -->
-        <div class="card glass">
-          <h3>📝 待办清单</h3>
-          <div class="row" style="margin-bottom:12px">
-            <input class="field-input" type="text" id="todoInput" placeholder="写点要做的事，回车添加" maxlength="60" />
-            <button class="btn-primary" type="button" id="todoAdd">添加</button>
-          </div>
-          <ul class="todo-list" id="todoList"></ul>
-          <p class="empty-tip" id="todoEmpty" hidden>还没有待办，先加一条吧。</p>
-        </div>
-
-        <!-- 专注计时 -->
-        <div class="card glass">
-          <h3>⏱️ 专注计时</h3>
-          <div class="pomo-time" id="pomoTime">25:00</div>
-          <div class="pomo-mode" id="pomoModeLabel">专注模式</div>
-          <div class="pomo-bar"><i id="pomoBar"></i></div>
-          <div class="pomo-actions">
-            <button class="btn-primary" type="button" id="pomoStart">开始</button>
-            <button class="btn-ghost" type="button" id="pomoReset">重置</button>
-            <button class="btn-ghost" type="button" id="pomoSwitch">切换短休</button>
-          </div>
-        </div>
-
-        <!-- 目标倒计时 -->
-        <div class="card glass">
-          <h3>🎯 目标倒计时</h3>
-          <div class="goal-days" id="goalDays">-- 天</div>
-          <div class="goal-fields">
-            <input class="field-input" type="text" id="goalLabel" placeholder="目标名称（如：中考）" maxlength="20" />
-            <input class="field-input" type="date" id="goalDate" />
-          </div>
-        </div>
-
-        <!-- 快捷书签 -->
-        <div class="card glass">
-          <h3>🔖 快捷书签</h3>
-          <div class="book-grid" id="bookGrid"></div>
-          <div class="row">
-            <input class="field-input" type="text" id="bmName" placeholder="名称" maxlength="16" />
-            <input class="field-input" type="text" id="bmUrl" placeholder="网址，如 example.com" />
-            <button class="btn-ghost" type="button" id="bmAdd">收藏</button>
-          </div>
-        </div>
-
-        <!-- 速记备忘 -->
-        <div class="card glass" id="note">
-          <h3>🗒️ 速记备忘</h3>
-          <textarea class="note-area" id="noteArea" placeholder="随手记点东西，自动保存到本地……"></textarea>
-          <div class="note-meta" id="noteMeta">内容保存在本机浏览器，不会上传</div>
-        </div>
-
-        <!-- 快速搜索 -->
-        <div class="card glass">
-          <h3>🔍 快速搜索</h3>
-          <div class="search-engine" id="engineRow">
-            <button type="button" data-engine="baidu" class="active">百度</button>
-            <button type="button" data-engine="bing">必应</button>
-            <button type="button" data-engine="bilibili">B站</button>
-            <button type="button" data-engine="sogou">搜狗</button>
-          </div>
-          <div class="row">
-            <input class="field-input" type="text" id="searchInput" placeholder="输入关键词，回车打开" />
-            <button class="btn-primary" type="button" id="searchGo">搜索</button>
-          </div>
-        </div>
-
-        <!-- 密码生成器 -->
-        <div class="card glass">
-          <h3>🔐 密码生成器</h3>
-          <div class="pw-out"><code id="pwOut">点下方生成</code><button class="btn-ghost" type="button" id="pwCopy">复制</button></div>
-          <div class="pw-length">
-            <span style="font-size:13px;color:var(--muted)">长度</span>
-            <input type="range" id="pwLen" min="8" max="32" value="16" />
-            <span class="num" id="pwLenNum">16</span>
-          </div>
-          <div class="pw-opts">
-            <label><input type="checkbox" id="pwUpper" checked />大写 A-Z</label>
-            <label><input type="checkbox" id="pwLower" checked />小写 a-z</label>
-            <label><input type="checkbox" id="pwNum" checked />数字 0-9</label>
-            <label><input type="checkbox" id="pwSym" />符号 !@#$</label>
-          </div>
-          <div class="pw-strength"><i id="pwBar"></i></div>
-          <div class="pw-strength-label" id="pwLabel">强度：--</div>
-        </div>
-
-        <!-- 随机一句 -->
-        <div class="card glass">
-          <h3>💬 随机一句</h3>
-          <div class="quote-box" id="quoteBox">点下面按钮换一句。</div>
-          <button class="btn-ghost" type="button" id="quoteBtn">换一句</button>
-        </div>
-
-        <!-- 本站信息 -->
-        <div class="card glass">
-          <h3>📊 本站信息</h3>
-          <p>这台设备上累计打开次数（本地保存）：</p>
-          <div class="goal-days" style="color:var(--accent)" id="visitCount2">0</div>
-          <p>右上角按钮可切换深浅色主题，选择会自动记住。</p>
-        </div>
-
-      </div>
+      <div class="app-list" id="appList"></div>
     </section>
 
-    <!-- 关于 -->
-    <section id="about">
-      <div class="section-head"><div><span class="eyebrow">About</span><div class="section-title">关于</div></div></div>
-      <div class="card glass about-card">
-        <p>这里以后可以写：你喜欢的游戏、折腾过的数码设备、在学的东西……内容随时可以再改。</p>
-      </div>
-    </section>
+    <footer>
+      <div class="visit">本站访问次数：<span id="visitCount">0</span></div>
+      <div>© <span id="year"></span> 我的主页 · 本站仅提供官方商店 / 官网跳转，不提供安装包</div>
+    </footer>
   </div>
 
-  <footer>© <span id="year"></span> · 本地静态主页</footer>
-
   <script>
-    /* ===== 主题切换 ===== */
-    const themeToggle = document.getElementById('themeToggle');
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      themeToggle.textContent = theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
-      localStorage.setItem('site_theme', theme);
-    }
-    applyTheme(localStorage.getItem('site_theme')
-      || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-    themeToggle.addEventListener('click', () => {
-      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
+    // ============ 数据 ============
+    const CDN = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/";
 
-    /* ===== 玻璃高光跟随指针 ===== */
-    document.querySelectorAll('.glass').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-        el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-      });
-    });
-
-    /* ===== 时钟 + 问候 ===== */
-    function pad(n) { return String(n).padStart(2, '0'); }
-    function tickClock() {
-      const now = new Date();
-      document.getElementById('clock').textContent =
-        pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
-      const week = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
-      document.getElementById('clockDate').textContent =
-        now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · 星期' + week;
-      const h = now.getHours();
-      const greet = h < 5 ? '夜深了' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好';
-      document.getElementById('greet').textContent = greet;
-    }
-    tickClock();
-    setInterval(tickClock, 1000);
-
-    /* ===== 待办清单 ===== */
-    const todoInput = document.getElementById('todoInput');
-    const todoList = document.getElementById('todoList');
-    const todoEmpty = document.getElementById('todoEmpty');
-    let todos = JSON.parse(localStorage.getItem('site_todos') || '[]');
-
-    function saveTodos() { localStorage.setItem('site_todos', JSON.stringify(todos)); }
-    function renderTodos() {
-      todoList.innerHTML = '';
-      todoEmpty.hidden = todos.length > 0;
-      let left = 0;
-      todos.forEach((item, idx) => {
-        if (!item.done) left++;
-        const li = document.createElement('li');
-        if (item.done) li.classList.add('todo-done');
-        const cb = document.createElement('input');
-        cb.type = 'checkbox'; cb.checked = item.done;
-        cb.addEventListener('change', () => { todos[idx].done = cb.checked; saveTodos(); renderTodos(); });
-        const span = document.createElement('span');
-        span.className = 'todo-text'; span.textContent = item.text;
-        const del = document.createElement('button');
-        del.className = 'todo-del'; del.textContent = '✕'; del.title = '删除';
-        del.addEventListener('click', () => { todos.splice(idx, 1); saveTodos(); renderTodos(); });
-        li.appendChild(cb); li.appendChild(span); li.appendChild(del);
-        todoList.appendChild(li);
-      });
-      document.getElementById('statTodo').textContent = left;
-    }
-    function addTodo() {
-      const text = todoInput.value.trim();
-      if (!text) return;
-      todos.push({ text, done: false });
-      todoInput.value = ''; saveTodos(); renderTodos();
-    }
-    document.getElementById('todoAdd').addEventListener('click', addTodo);
-    todoInput.addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
-    renderTodos();
-
-    /* ===== 专注计时 ===== */
-    const POMO = { focus: 25 * 60, brk: 5 * 60 };
-    let pomoMode = localStorage.getItem('site_pomo_mode') === 'brk' ? 'brk' : 'focus';
-    let pomoSec = POMO[pomoMode];
-    let pomoTimer = null;
-    const pomoTime = document.getElementById('pomoTime');
-    const pomoBar = document.getElementById('pomoBar');
-    const pomoStartBtn = document.getElementById('pomoStart');
-
-    function renderPomo() {
-      const total = POMO[pomoMode];
-      pomoTime.textContent = pad(Math.floor(pomoSec / 60)) + ':' + pad(pomoSec % 60);
-      document.getElementById('pomoModeLabel').textContent = pomoMode === 'focus' ? '专注模式' : '短休模式';
-      document.getElementById('pomoSwitch').textContent = pomoMode === 'focus' ? '切换短休' : '切换专注';
-      pomoBar.style.width = (pomoSec / total * 100) + '%';
-    }
-    function stopPomo() { clearInterval(pomoTimer); pomoTimer = null; pomoStartBtn.textContent = '继续'; }
-    pomoStartBtn.addEventListener('click', () => {
-      if (pomoTimer) { stopPomo(); return; }
-      pomoStartBtn.textContent = '暂停';
-      pomoTimer = setInterval(() => {
-        pomoSec--;
-        if (pomoSec <= 0) {
-          stopPomo();
-          pomoMode = pomoMode === 'focus' ? 'brk' : 'focus';
-          localStorage.setItem('site_pomo_mode', pomoMode);
-          pomoSec = POMO[pomoMode];
-          alert('时间到，切换到' + (pomoMode === 'focus' ? '专注' : '短休') + '！');
-        }
-        renderPomo();
-      }, 1000);
-    });
-    document.getElementById('pomoReset').addEventListener('click', () => {
-      stopPomo(); pomoSec = POMO[pomoMode]; pomoStartBtn.textContent = '开始'; renderPomo();
-    });
-    document.getElementById('pomoSwitch').addEventListener('click', () => {
-      pomoMode = pomoMode === 'focus' ? 'brk' : 'focus';
-      localStorage.setItem('site_pomo_mode', pomoMode);
-      stopPomo(); pomoSec = POMO[pomoMode]; pomoStartBtn.textContent = '开始'; renderPomo();
-    });
-    renderPomo();
-
-    /* ===== 目标倒计时 ===== */
-    let goal = JSON.parse(localStorage.getItem('site_goal') || 'null');
-    const goalLabel = document.getElementById('goalLabel');
-    const goalDate = document.getElementById('goalDate');
-    function renderGoal() {
-      const el = document.getElementById('goalDays');
-      const stat = document.getElementById('statGoal');
-      if (!goal || !goal.date) { el.textContent = '-- 天'; stat.textContent = '-- 天'; return; }
-      const now = new Date(); now.setHours(0, 0, 0, 0);
-      const t = new Date(goal.date); t.setHours(0, 0, 0, 0);
-      const diff = Math.round((t - now) / 86400000);
-      const txt = diff >= 0 ? diff + ' 天' : '已过 ' + Math.abs(diff) + ' 天';
-      el.textContent = goal.label ? goal.label + ' · ' + txt : txt;
-      stat.textContent = txt;
-    }
-    function saveGoal() {
-      goal = { label: goalLabel.value.trim(), date: goalDate.value };
-      localStorage.setItem('site_goal', JSON.stringify(goal));
-      renderGoal();
-    }
-    if (goal) { goalLabel.value = goal.label || ''; goalDate.value = goal.date || ''; }
-    goalLabel.addEventListener('input', saveGoal);
-    goalDate.addEventListener('change', saveGoal);
-    renderGoal();
-
-    /* ===== 快捷书签 ===== */
-    const DEFAULTS = [
-      { name: '百度', url: 'https://www.baidu.com' },
-      { name: '哔哩哔哩', url: 'https://www.bilibili.com' },
-      { name: 'GitHub', url: 'https://github.com' },
-      { name: '必应', url: 'https://www.bing.com' }
+    const CATS = [
+      { key: "social", name: "社交聊天", icon: "💬", tone: "c-blue", desc: "聊天、动态与熟人社交" },
+      { key: "media",  name: "影音娱乐", icon: "🎬", tone: "c-cyan", desc: "音乐、视频与有声内容" },
+      { key: "game",   name: "热门游戏", icon: "🎮", tone: "c-sky",  desc: "热门手游与竞技对战" },
+      { key: "tool",   name: "实用工具", icon: "🛠️", tone: "c-teal", desc: "出行、支付与创作工具" },
+      { key: "shop",   name: "购物生活", icon: "🛒", tone: "c-green",desc: "网购与生活服务" },
+      { key: "read",   name: "阅读动漫", icon: "📚", tone: "c-amber",desc: "小说与漫画阅读" }
     ];
-    let bookmarks = JSON.parse(localStorage.getItem('site_bookmarks') || 'null') || DEFAULTS;
-    function saveBook() { localStorage.setItem('site_bookmarks', JSON.stringify(bookmarks)); }
-    function normalizeUrl(u) {
-      u = u.trim();
-      if (!u) return '';
-      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-      return u;
-    }
-    function renderBook() {
-      const grid = document.getElementById('bookGrid');
-      grid.innerHTML = '';
-      bookmarks.forEach((b, i) => {
-        const a = document.createElement('a');
-        a.className = 'book-item'; a.href = b.url; a.target = '_blank'; a.rel = 'noopener';
-        const letter = document.createElement('span');
-        letter.className = 'book-letter'; letter.textContent = b.name.slice(0, 1).toUpperCase();
-        const meta = document.createElement('span'); meta.className = 'book-meta';
-        const n = document.createElement('span'); n.className = 'book-name'; n.textContent = b.name;
-        const u = document.createElement('span'); u.className = 'book-url'; u.textContent = b.url;
-        meta.appendChild(n); meta.appendChild(u);
-        const del = document.createElement('button');
-        del.className = 'book-del'; del.textContent = '✕'; del.title = '删除';
-        del.addEventListener('click', e => { e.preventDefault(); bookmarks.splice(i, 1); saveBook(); renderBook(); });
-        a.appendChild(letter); a.appendChild(meta); a.appendChild(del);
-        grid.appendChild(a);
-      });
-    }
-    document.getElementById('bmAdd').addEventListener('click', () => {
-      const name = document.getElementById('bmName').value.trim();
-      const url = normalizeUrl(document.getElementById('bmUrl').value);
-      if (!name || !url) return;
-      bookmarks.push({ name, url });
-      document.getElementById('bmName').value = ''; document.getElementById('bmUrl').value = '';
-      saveBook(); renderBook();
-    });
-    renderBook();
 
-    /* ===== 速记备忘 ===== */
-    const noteArea = document.getElementById('noteArea');
-    noteArea.value = localStorage.getItem('site_note') || '';
-    noteArea.addEventListener('input', () => {
-      localStorage.setItem('site_note', noteArea.value);
-      document.getElementById('noteMeta').textContent = '已自动保存 · ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
-    });
+    const APPS = [
+      // 社交聊天
+      { name: "微信", cat: "social", icon: "A16xbe5dXoO9x7x51EhcmRpQnkf", meta: "社交聊天 · 双端", desc: "国民级即时通讯，聊天、朋友圈、小程序与支付一站式。", url: "https://weixin.qq.com/" },
+      { name: "QQ", cat: "social", icon: "HIw5br7ZzorF9pxBya8cByZZnyL", meta: "社交聊天 · 双端", desc: "年轻用户常用的聊天社区，聊天、空间、频道与文件传输。", url: "https://im.qq.com/" },
+      { name: "抖音", cat: "social", icon: "LCi5bbl91o6WmhxzLKAcRKPYnie", meta: "短视频 · 双端", desc: "短视频与直播平台，海量内容随刷随看，创作工具齐全。", url: "https://www.douyin.com/" },
+      { name: "小红书", cat: "social", icon: "CC1zbHb73o09pDxUdG5cweufnXe", meta: "生活社区 · 双端", desc: "生活方式分享社区，种草笔记、穿搭美食与购物攻略。", url: "https://www.xiaohongshu.com/" },
+      { name: "哔哩哔哩", cat: "social", icon: "UfR4bRfu4oQsZ0xhQfncmZPAnLb", meta: "视频社区 · 双端", desc: "综合视频社区，番剧、动画、游戏与知识区内容齐全。", url: "https://www.bilibili.com/" },
 
-    /* ===== 快速搜索 ===== */
-    const ENGINES = {
-      baidu: 'https://www.baidu.com/s?wd=',
-      bing: 'https://www.bing.com/search?q=',
-      bilibili: 'https://search.bilibili.com/all?keyword=',
-      sogou: 'https://www.sogou.com/web?query='
-    };
-    let engine = localStorage.getItem('site_engine') || 'baidu';
-    const engineRow = document.getElementById('engineRow');
-    function syncEngineBtn() {
-      engineRow.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.engine === engine));
-    }
-    engineRow.querySelectorAll('button').forEach(b => {
-      b.addEventListener('click', () => { engine = b.dataset.engine; localStorage.setItem('site_engine', engine); syncEngineBtn(); });
-    });
-    syncEngineBtn();
-    function doSearch() {
-      const q = document.getElementById('searchInput').value.trim();
-      if (!q) return;
-      window.open(ENGINES[engine] + encodeURIComponent(q), '_blank', 'noopener');
-    }
-    document.getElementById('searchGo').addEventListener('click', doSearch);
-    document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+      // 影音娱乐
+      { name: "网易云音乐", cat: "media", icon: "DlXfbOki2oQAemxCeNEcXrkrnZb", meta: "音乐 · 双端", desc: "海量曲库与个性化推荐，评论区氛围浓厚，支持歌单分享。", url: "https://music.163.com/" },
+      { name: "QQ音乐", cat: "media", icon: "AoGWbFbi0o1MVVxHfl8cmKA1nMg", meta: "音乐 · 双端", desc: "腾讯旗下音乐平台，正版曲库、高清音质与粉丝专属内容。", url: "https://y.qq.com/" },
+      { name: "腾讯视频", cat: "media", icon: "Gn5lbi3Xsoy1Elxi5GFcJcYZnme", meta: "长视频 · 双端", desc: "剧集、综艺、动漫与电影一应俱全，独家内容更新及时。", url: "https://v.qq.com/" },
+      { name: "爱奇艺", cat: "media", icon: "J3i7bbELNoeaU8xRjRIcTFC8nKe", meta: "长视频 · 双端", desc: "影视综视频平台，热门剧集与自制内容丰富，画质可选。", url: "https://www.iqiyi.com/" },
+      { name: "喜马拉雅", cat: "media", icon: "XZzibRYgNooS1WxSYvVcHljgnC8", meta: "音频 · 双端", desc: "有声书、播客、新闻与广播音频平台，通勤睡前都能听。", url: "https://www.ximalaya.com/" },
 
-    /* ===== 应用分类筛选 ===== */
-    const appChips = document.getElementById('appChips');
-    const appCards = document.querySelectorAll('.app-card');
-    appChips.addEventListener('click', e => {
-      const b = e.target.closest('.chip');
-      if (!b) return;
-      appChips.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      const cat = b.dataset.cat;
-      appCards.forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
-      });
-    });
+      // 热门游戏
+      { name: "王者荣耀", cat: "game", icon: "FNFNbtMAjocYwsxT9jAco2rsnZW", meta: "MOBA · 双端", desc: "5v5 团队竞技 MOBA，国民级手游，英雄阵容持续更新。", url: "https://pvp.qq.com/" },
+      { name: "和平精英", cat: "game", icon: "KLkLb0wX1oizZPxhqxJc45dbnSe", meta: "战术竞技 · 双端", desc: "战术竞技吃鸡手游，组队开黑大战场，地图与玩法多样。", url: "https://gp.qq.com/" },
+      { name: "我的世界", cat: "game", icon: "N30AboyVPoQU0XxAkaEcwnUYnag", meta: "沙盒 · 双端", desc: "方块沙盒建造游戏，创造与生存模式自由玩，可联机共建。", url: "https://mc.163.com/" },
+      { name: "蛋仔派对", cat: "game", icon: "NizIbliDYonO01x7B6nc5WRbnBf", meta: "派对休闲 · 双端", desc: "萌系派对休闲竞技，闯关玩法欢乐多人同乐，关卡不断更新。", url: "https://party.163.com/" },
+      { name: "原神", cat: "game", icon: "YpvMbut3FolRLAxE6D1cFS4enfb", meta: "开放世界 · 双端", desc: "开放世界冒险 RPG，多元素角色自由探索，剧情与风景兼具。", url: "https://www.mihoyo.com/" },
+      { name: "无畏契约", cat: "game", icon: "HIEQbrF4KoF90pxjVouc9NKBnTf", meta: "战术射击 · 双端", desc: "5v5 战术射击，英雄技能配合竞技对战，地图与特工更新。", url: "https://valorant.qq.com/" },
 
-    /* ===== 密码生成器 ===== */
-    const pwOut = document.getElementById('pwOut');
-    const pwLen = document.getElementById('pwLen');
-    const pwLenNum = document.getElementById('pwLenNum');
-    const pwUpper = document.getElementById('pwUpper');
-    const pwLower = document.getElementById('pwLower');
-    const pwNum = document.getElementById('pwNum');
-    const pwSym = document.getElementById('pwSym');
-    const pwBar = document.getElementById('pwBar');
-    const pwLabel = document.getElementById('pwLabel');
-    const pwCopy = document.getElementById('pwCopy');
-    const PW_SETS = {
-      lower: 'abcdefghijklmnopqrstuvwxyz',
-      upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-      num: '0123456789',
-      sym: '!@#$%^&*()-_=+[]{}<>?'
-    };
-    function genPw() {
-      const len = +pwLen.value;
-      const opts = [pwLower.checked && PW_SETS.lower, pwUpper.checked && PW_SETS.upper, pwNum.checked && PW_SETS.num, pwSym.checked && PW_SETS.sym].filter(Boolean);
-      if (!opts.length) { pwOut.textContent = '请勾选至少一类字符'; pwBar.style.width = '0'; pwLabel.textContent = '强度：--'; return; }
-      const pool = opts.join('');
-      let arr = [];
-      for (let i = 0; i < len; i++) arr.push(pool[Math.floor(Math.random() * pool.length)]);
-      opts.forEach(s => arr[Math.floor(Math.random() * arr.length)] = s[Math.floor(Math.random() * s.length)]);
-      const pw = arr.join('');
-      pwOut.textContent = pw;
-      let score = 0;
-      if (len >= 12) score++;
-      if (len >= 16) score++;
-      if (opts.length >= 3) score++;
-      if (pwSym.checked) score++;
-      const levels = [['很弱', '#ef4444'], ['一般', '#f59e0b'], ['中等', '#eab308'], ['较强', '#22c55e'], ['很强', '#06b6d4']];
-      const lv = levels[Math.min(score, 4)];
-      pwBar.style.width = (score / 4 * 100) + '%';
-      pwBar.style.background = lv[1];
-      pwLabel.textContent = '强度：' + lv[0];
-    }
-    pwLen.addEventListener('input', () => { pwLenNum.textContent = pwLen.value; genPw(); });
-    [pwUpper, pwLower, pwNum, pwSym].forEach(el => el.addEventListener('change', genPw));
-    pwCopy.addEventListener('click', async () => {
-      const text = pwOut.textContent;
-      if (!text || text === '点下方生成' || text === '请勾选至少一类字符') return;
-      try { await navigator.clipboard.writeText(text); pwCopy.textContent = '已复制'; }
-      catch (e) { pwCopy.textContent = '复制失败'; }
-      setTimeout(() => pwCopy.textContent = '复制', 1200);
-    });
-    genPw();
+      // 实用工具
+      { name: "支付宝", cat: "tool", icon: "KwkibtHwxoOCVzxlCkncSZlSnEc", meta: "支付 · 双端", desc: "移动支付、生活缴费与理财服务平台，出行购物扫码即用。", url: "https://www.alipay.com/" },
+      { name: "高德地图", cat: "tool", icon: "DSN0bv2r7oIkm9xszmrcsO1GnKd", meta: "导航 · 双端", desc: "导航打车、公交地铁与地点查询出行工具，路况实时更新。", url: "https://www.amap.com/" },
+      { name: "美团", cat: "tool", icon: "Vlwiby59to0unQxsMRRc0g4pnDe", meta: "生活服务 · 双端", desc: "外卖、团购、电影与生活服务一站式平台，优惠活动多。", url: "https://www.meituan.com/" },
+      { name: "剪映", cat: "tool", icon: "BflSb8pd0oyVuwxjwOvclsTjn9c", meta: "剪辑 · 双端", desc: "手机端短视频剪辑，模板、特效与 AI 创作工具齐全易上手。", url: "https://www.capcut.cn/" },
 
-    /* ===== 随机一句 ===== */
-    const quotes = [
-      '慢慢来，比较快。',
-      '今天的折腾，都是明天的经验。',
-      '遇到问题先查资料，再动手。',
-      '保持好奇，保持折腾。',
-      '基础打牢，后面才学得动。',
-      '先完成，再完美。',
-      '遇到不会的很正常，弄懂它就好。'
+      // 购物生活
+      { name: "淘宝", cat: "shop", icon: "Vglbbz3OtoA7prxLecJcFBOrncb", meta: "综合网购 · 双端", desc: "综合网购商城，海量商品与个性化推荐，购物场景全覆盖。", url: "https://www.taobao.com/" },
+      { name: "京东", cat: "shop", icon: "Ml8Gbfa7UoMOy1xHDvBcpfpDnMg", meta: "自营电商 · 双端", desc: "自营电商，数码家电正品保障，仓储配送快捷，售后省心。", url: "https://www.jd.com/" },
+      { name: "拼多多", cat: "shop", icon: "Kj5Cb4uR2o2LyXx8H2ccFPjqnwe", meta: "拼团网购 · 双端", desc: "拼团网购平台，低价好物与日用百货，适合拼单省钱。", url: "https://www.pinduoduo.com/" },
+
+      // 阅读动漫
+      { name: "番茄免费小说", cat: "read", icon: "BAJubeDMpoXroUx7T9RcRmQpn7d", meta: "网文阅读 · 双端", desc: "免费网文阅读，海量小说连载，支持离线缓存与听书。", url: "https://fanqienovel.com/" },
+      { name: "快看漫画", cat: "read", icon: "PBo6bx990o8A09xxGh3c9LBjnwb", meta: "漫画阅读 · 双端", desc: "正版漫画阅读社区，热门连载与独家作品，更新推送及时。", url: "https://www.kuaikan.com/" },
+      { name: "起点读书", cat: "read", icon: "BmGxbEInooUOD6xuMFkcl2p5nLd", meta: "网文平台 · 双端", desc: "阅文旗下网文平台，精品小说连载阅读，书单与追更齐全。", url: "https://www.qidian.com/" }
     ];
-    document.getElementById('quoteBtn').addEventListener('click', () => {
-      let q;
-      do { q = quotes[Math.floor(Math.random() * quotes.length)]; }
-      while (quotes.length > 1 && q === document.getElementById('quoteBox').textContent);
-      document.getElementById('quoteBox').textContent = q;
+
+    const LINKS = [
+      { name: "微信", icon: "A16xbe5dXoO9x7x51EhcmRpQnkf", url: "https://weixin.qq.com/" },
+      { name: "QQ", icon: "HIw5br7ZzorF9pxBya8cByZZnyL", url: "https://im.qq.com/" },
+      { name: "哔哩哔哩", icon: "UfR4bRfu4oQsZ0xhQfncmZPAnLb", url: "https://www.bilibili.com/" },
+      { name: "抖音", icon: "LCi5bbl91o6WmhxzLKAcRKPYnie", url: "https://www.douyin.com/" },
+      { name: "小红书", icon: "CC1zbHb73o09pDxUdG5cweufnXe", url: "https://www.xiaohongshu.com/" },
+      { name: "网易云音乐", icon: "DlXfbOki2oQAemxCeNEcXrkrnZb", url: "https://music.163.com/" },
+      { name: "支付宝", icon: "KwkibtHwxoOCVzxlCkncSZlSnEc", url: "https://www.alipay.com/" },
+      { name: "高德地图", icon: "DSN0bv2r7oIkm9xszmrcsO1GnKd", url: "https://www.amap.com/" },
+      { name: "淘宝", icon: "Vglbbz3OtoA7prxLecJcFBOrncb", url: "https://www.taobao.com/" },
+      { name: "京东", icon: "Ml8Gbfa7UoMOy1xHDvBcpfpDnMg", url: "https://www.jd.com/" }
+    ];
+
+    // ============ 渲染 ============
+    const catGrid = document.getElementById("catGrid");
+    const appList = document.getElementById("appList");
+    const viewHome = document.getElementById("viewHome");
+    const viewCat = document.getElementById("viewCat");
+
+    function renderCats() {
+      catGrid.innerHTML = CATS.map(c => {
+        const count = APPS.filter(a => a.cat === c.key).length;
+        return `<button type="button" class="cat-tile glass ${c.tone}" data-cat="${c.key}">
+          <span class="cat-icon">${c.icon}</span>
+          <span class="cat-main">
+            <span class="cat-name">${c.name}</span>
+            <span class="cat-desc">${c.desc}</span>
+          </span>
+          <span class="cat-count">${count} 款</span>
+          <span class="cat-arrow">›</span>
+        </button>`;
+      }).join("");
+      catGrid.querySelectorAll(".cat-tile").forEach(el => {
+        el.addEventListener("click", () => openCat(el.dataset.cat));
+      });
+    }
+
+    function openCat(key) {
+      const cat = CATS.find(c => c.key === key);
+      const apps = APPS.filter(a => a.cat === key);
+      document.getElementById("catTitle").textContent = cat.name;
+      document.getElementById("catCount").textContent = apps.length + " 款应用";
+      appList.innerHTML = apps.map(a => `
+        <article class="app-row glass">
+          <img class="app-icon" src="${CDN}${a.icon}" alt="${a.name}" loading="lazy" />
+          <div class="app-main">
+            <div class="app-name-row">
+              <span class="app-name">${a.name}</span>
+              <span class="badge ios">iOS</span>
+              <span class="badge android">安卓</span>
+            </div>
+            <div class="app-meta">${a.meta}</div>
+            <div class="app-desc">${a.desc}</div>
+          </div>
+          <a class="app-btn" href="${a.url}" target="_blank" rel="noopener">获取</a>
+        </article>`).join("");
+      viewHome.classList.add("hidden");
+      viewCat.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backHome() {
+      viewCat.classList.add("hidden");
+      viewHome.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuick() {
+      document.getElementById("quickRow").innerHTML = LINKS.map(l =>
+        `<a class="quick-icon" href="${l.url}" target="_blank" rel="noopener" title="${l.name}" aria-label="${l.name}">
+          <img src="${CDN}${l.icon}" alt="${l.name}" loading="lazy" />
+        </a>`).join("");
+    }
+
+    document.getElementById("backBtn").addEventListener("click", backHome);
+
+    // ============ 主题 ============
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeToggle.textContent = t === "dark" ? "☀️ 浅色" : "🌙 深色";
+    }
+    let savedTheme = localStorage.getItem("site_theme");
+    if (!savedTheme) savedTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    applyTheme(savedTheme);
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("site_theme", next);
     });
 
-    /* ===== 访问计数（本地） ===== */
-    let count = parseInt(localStorage.getItem('site_visit_count') || '0', 10);
-    count += 1;
-    localStorage.setItem('site_visit_count', String(count));
-    document.getElementById('visitCount').textContent = count;
-    document.getElementById('visitCount2').textContent = count;
+    // ============ 访问统计 ============
+    let visits = parseInt(localStorage.getItem("site_visit_count") || "0", 10) + 1;
+    localStorage.setItem("site_visit_count", String(visits));
+    document.getElementById("visitCount").textContent = visits;
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // ============ 玻璃指针高光 ============
+    document.addEventListener("mousemove", e => {
+      const glass = e.target.closest(".glass");
+      if (!glass) return;
+      const r = glass.getBoundingClientRect();
+      glass.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      glass.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+
+    renderCats();
+    renderQuick();
+    document.getElementById("metaCount").textContent = APPS.length + " 款应用";
   </script>
 </body>
 </html>
