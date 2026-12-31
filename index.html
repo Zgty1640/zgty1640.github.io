@@ -3,277 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- ===== SEO：搜索引擎靠这些信息收录 ===== -->
-  <title>我的个人主页</title>
-  <meta name="description" content="这是我的个人主页，记录我的爱好、折腾和一些小工具。" />
-  <meta name="keywords" content="个人主页, 爱好, 折腾记录" />
-  <meta name="theme-color" content="#1e293b" />
-  <meta property="og:title" content="我的个人主页" />
-  <meta property="og:description" content="这是我的个人主页，记录我的爱好、折腾和一些小工具。" />
+  <title>我的主页</title>
+  <meta name="description" content="我的个人主页：专注计时、待办、书签、备忘与常用工具。" />
+  <meta name="keywords" content="个人主页, 效率工具, 待办, 专注计时" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta property="og:title" content="我的主页" />
+  <meta property="og:description" content="我的个人主页：专注计时、待办、书签、备忘与常用工具。" />
   <style>
-    /* ===== 主题变量 ===== */
+    /* ============ 主题变量 ============ */
     :root {
-      --bg: #dfe7f5;
-      --text: #0b1220;
-      --muted: rgba(11, 18, 32, 0.62);
-      --glass: rgba(255, 255, 255, 0.22);
-      --glass-strong: rgba(255, 255, 255, 0.32);
-      --glass-border: rgba(255, 255, 255, 0.55);
-      --glass-hi: rgba(255, 255, 255, 0.65);
-      --glass-shadow: 0 12px 32px rgba(30, 41, 59, 0.18);
+      --bg1: #e9eefb;
+      --bg2: #dfe9f7;
+      --text: #0c1322;
+      --muted: rgba(12, 19, 34, 0.58);
+      --tint: rgba(255, 255, 255, 0.15);
+      --border: rgba(255, 255, 255, 0.38);
+      --hi: rgba(255, 255, 255, 0.5);
+      --chip: rgba(255, 255, 255, 0.22);
+      --shadow: 0 18px 50px rgba(31, 45, 80, 0.16);
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.16);
-      --chip: rgba(255, 255, 255, 0.28);
+      --accent2: #8b5cf6;
+      --soft: rgba(37, 99, 235, 0.12);
+      --field: rgba(255, 255, 255, 0.18);
     }
     [data-theme="dark"] {
-      --bg: #0b1020;
+      --bg1: #070b16;
+      --bg2: #0d1426;
       --text: #eef2ff;
-      --muted: rgba(235, 240, 255, 0.6);
-      --glass: rgba(255, 255, 255, 0.08);
-      --glass-strong: rgba(255, 255, 255, 0.14);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-hi: rgba(255, 255, 255, 0.18);
-      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      --muted: rgba(230, 238, 255, 0.58);
+      --tint: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --hi: rgba(255, 255, 255, 0.16);
+      --chip: rgba(255, 255, 255, 0.08);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
       --accent: #7dd3fc;
-      --accent-soft: rgba(125, 211, 252, 0.14);
-      --chip: rgba(255, 255, 255, 0.1);
+      --accent2: #a78bfa;
+      --soft: rgba(125, 211, 252, 0.12);
+      --field: rgba(255, 255, 255, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
     body {
       font-family: -apple-system, "SF Pro Rounded", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
+      background:
+        radial-gradient(1200px 800px at 80% -10%, var(--bg2), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
       transition: background 0.35s, color 0.35s;
     }
 
-    /* ===== 背景光晕（让毛玻璃有东西可透） ===== */
-    .aurora {
-      position: fixed; inset: 0; z-index: -1; overflow: hidden;
-    }
+    /* ============ 漂移光晕（玻璃下面要有东西可透） ============ */
+    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
     .aurora span {
-      position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.7;
-      animation: drift 18s ease-in-out infinite alternate;
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.65;
+      animation: drift 26s ease-in-out infinite alternate;
     }
-    .aurora .b1 { width: 460px; height: 460px; top: -120px; left: -100px; background: #7dd3fc; }
-    .aurora .b2 { width: 420px; height: 420px; top: 20%; right: -120px; background: #c4b5fd; animation-delay: -6s; }
-    .aurora .b3 { width: 380px; height: 380px; bottom: -120px; left: 25%; background: #93c5fd; animation-delay: -12s; }
-    [data-theme="dark"] .aurora span { opacity: 0.45; }
-
+    .aurora .b1 { width: 480px; height: 480px; top: -140px; left: -120px; background: #7dd3fc; }
+    .aurora .b2 { width: 420px; height: 420px; top: 18%; right: -140px; background: #c4b5fd; animation-delay: -8s; }
+    .aurora .b3 { width: 400px; height: 400px; bottom: -140px; left: 22%; background: #93c5fd; animation-delay: -16s; }
+    .aurora .b4 { width: 300px; height: 300px; bottom: 10%; right: 18%; background: #f0abfc; animation-delay: -4s; opacity: 0.4; }
+    [data-theme="dark"] .aurora span { opacity: 0.4; }
     @keyframes drift {
       from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(40px, 30px) scale(1.12); }
+      to   { transform: translate(50px, 36px) scale(1.14); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .aurora span { animation: none; }
+      .aurora span, .glass::after { animation: none; }
     }
 
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
-    /* ===== 液态玻璃基底 ===== */
+    /* ============ 液态玻璃基底 ============ */
     .glass {
-      position: relative; overflow: hidden;
-      background: var(--glass);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+      position: relative; isolation: isolate; overflow: hidden;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      box-shadow:
+        inset 0 1px 0 var(--hi),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+        var(--shadow);
+      border-radius: 22px;
+      -webkit-backdrop-filter: blur(12px) saturate(160%) brightness(1.06);
+      backdrop-filter: blur(12px) saturate(160%) brightness(1.06);
     }
-    /* 对角光泽层 */
+    /* Chromium：叠加边缘折射波纹；Safari/Firefox 自动退回上面的毛玻璃 */
+    @supports (backdrop-filter: url(#lg-refract)) {
+      .glass {
+        -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.08) url(#lg-refract);
+        backdrop-filter: blur(10px) saturate(180%) brightness(1.08) url(#lg-refract);
+      }
+    }
+    /* 跟随指针的镜面高光 */
     .glass::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(135deg, rgba(255,255,255,0.28), transparent 42%, transparent 62%, rgba(255,255,255,0.08));
-      mix-blend-mode: screen;
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(150px 150px at var(--mx, 30%) var(--my, 18%), rgba(255, 255, 255, 0.32), transparent 62%);
+      mix-blend-mode: screen; opacity: 0.9;
     }
+    .glass > * { position: relative; z-index: 1; }
 
-    /* ===== 顶部导航 ===== */
-    nav {
-      position: sticky; top: 12px; z-index: 10;
-      max-width: 960px; margin: 12px auto 0; padding: 0 20px;
-    }
+    /* ============ 顶栏 ============ */
+    nav { position: sticky; top: 14px; z-index: 20; max-width: 1080px; margin: 14px auto 0; padding: 0 22px; }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 18px; border-radius: 22px;
+      padding: 11px 18px; border-radius: 999px;
     }
-    .logo { font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
-    .nav-links { display: flex; gap: 18px; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; }
-    .nav-links a:hover { color: var(--text); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: 0.02em; }
+    .brand-mark {
+      width: 26px; height: 26px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 14px rgba(37, 99, 235, 0.3);
+    }
+    .nav-links { display: flex; gap: 6px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 7px 13px; border-radius: 999px; transition: background 0.2s, color 0.2s; }
+    .nav-links a:hover { color: var(--text); background: var(--chip); }
 
-    .theme-btn {
-      border: 1px solid var(--glass-border); background: var(--chip); color: var(--text);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--chip); color: var(--text);
       border-radius: 999px; padding: 7px 15px; cursor: pointer; font-size: 14px;
       transition: transform 0.2s, background 0.2s;
     }
-    .theme-btn:hover { transform: translateY(-1px); background: var(--glass-strong); }
+    .icon-btn:hover { transform: translateY(-1px); background: var(--field); }
 
-    /* ===== Hero ===== */
-    header.hero { padding: 64px 0 36px; text-align: center; }
-    .avatar {
-      width: 96px; height: 96px; border-radius: 30%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 36px; font-weight: 700; color: #fff; margin: 0 auto 22px;
-      background: linear-gradient(135deg, var(--accent), #8b5cf6);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 16px 32px rgba(37, 99, 235, 0.3);
+    /* ============ 概览条 ============ */
+    .overview { margin-top: 22px; padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+    .greet { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+    .clock { font-size: 44px; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .clock-date { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .stats { display: flex; gap: 14px; flex-wrap: wrap; }
+    .stat {
+      min-width: 118px; padding: 16px 18px; border-radius: 18px;
+      background: var(--field); border: 1px solid var(--border);
     }
-    h1 { font-size: 32px; margin-bottom: 10px; letter-spacing: 0.01em; }
-    .tagline { color: var(--muted); font-size: 17px; }
-    .clock {
-      margin-top: 20px; display: inline-block; padding: 10px 22px; border-radius: 18px;
-      font-size: 20px; font-variant-numeric: tabular-nums; color: var(--text);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      background: var(--glass); border: 1px solid var(--glass-border);
-    }
-    .clock-date { color: var(--muted); font-size: 14px; margin-top: 10px; }
+    .stat .label { color: var(--muted); font-size: 13px; }
+    .stat .value { font-size: 24px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    /* ===== 卡片 ===== */
-    section { padding: 28px 0; }
-    .section-title { font-size: 22px; margin-bottom: 20px; padding-left: 4px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    /* ============ 卡片网格 ============ */
+    section { padding: 30px 0 6px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; padding: 0 4px; }
+    .section-title { font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
+    .section-hint { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .clock { font-size: 36px; } }
 
-    .card { border-radius: 24px; padding: 24px; }
-    .card h3 { font-size: 17px; margin-bottom: 14px; }
-    .card p { color: var(--muted); font-size: 14px; }
+    .card { padding: 22px; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .card:hover { transform: translateY(-3px); border-color: var(--hi); }
+    .card h3 { font-size: 15.5px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .card p { color: var(--muted); font-size: 13.5px; }
 
-    /* 待办清单 */
-    .todo-input-row { display: flex; gap: 10px; margin-bottom: 14px; }
-    .todo-input-row input {
-      flex: 1; padding: 11px 14px; border: 1px solid var(--glass-border);
-      border-radius: 16px; background: var(--glass); color: var(--text);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 15px;
-      outline: none;
+    .field-input {
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 14px;
+      background: var(--field); color: var(--text); font-size: 15px; outline: none; transition: border-color 0.2s;
     }
-    .todo-input-row input::placeholder { color: var(--muted); }
-    .todo-input-row input:focus { border-color: var(--accent); }
-    .todo-input-row button {
-      padding: 11px 18px; border: 1px solid var(--glass-border); border-radius: 16px;
-      background: var(--accent); color: #fff; cursor: pointer; font-size: 15px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); transition: transform 0.2s, filter 0.2s;
+    .field-input::placeholder { color: var(--muted); }
+    .field-input:focus { border-color: var(--accent); }
+
+    .row { display: flex; gap: 10px; min-width: 0; }
+    .row > * { flex: 1; min-width: 0; }
+
+    .btn-primary {
+      border: 1px solid var(--border); border-radius: 14px; cursor: pointer; font-size: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff;
+      padding: 11px 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px rgba(37, 99, 235, 0.28);
+      transition: transform 0.2s, filter 0.2s; white-space: nowrap;
     }
-    .todo-input-row button:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .todo-list { list-style: none; }
-    .todo-list li {
-      display: flex; align-items: center; gap: 10px; padding: 11px 4px;
-      border-bottom: 1px solid var(--glass-border);
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-ghost {
+      border: 1px solid var(--border); background: var(--chip); color: var(--text);
+      border-radius: 14px; padding: 11px 14px; cursor: pointer; font-size: 14px; transition: background 0.2s; white-space: nowrap;
     }
+    .btn-ghost:hover { background: var(--field); }
+
+    /* 待办 */
+    .todo-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .todo-list li { display: flex; align-items: center; gap: 10px; padding: 10px 6px; border-bottom: 1px solid var(--border); }
     .todo-list li:last-child { border-bottom: none; }
     .todo-list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
-    .todo-text { flex: 1; font-size: 15px; }
+    .todo-text { flex: 1; font-size: 14.5px; word-break: break-all; }
     .todo-done .todo-text { text-decoration: line-through; color: var(--muted); }
-    .todo-del {
-      border: none; background: none; color: var(--muted); cursor: pointer; font-size: 16px;
-      width: 28px; height: 28px; border-radius: 10px;
-    }
+    .todo-del { border: none; background: none; color: var(--muted); cursor: pointer; width: 28px; height: 28px; border-radius: 9px; font-size: 15px; }
     .todo-del:hover { color: #ef4444; background: var(--chip); }
-    .empty-tip { color: var(--muted); font-size: 14px; padding: 8px 4px; }
+    .empty-tip { color: var(--muted); font-size: 13.5px; padding: 8px 6px; }
 
-    /* 座右铭 */
-    .quote-box {
-      background: var(--accent-soft); border: 1px solid var(--glass-border);
-      border-radius: 18px; padding: 18px; font-size: 16px; margin-bottom: 14px; min-height: 52px;
+    /* 专注计时 */
+    .pomo-time { font-size: 38px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; margin: 6px 0 4px; }
+    .pomo-mode { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .pomo-bar { height: 6px; border-radius: 999px; background: var(--field); overflow: hidden; margin-bottom: 16px; }
+    .pomo-bar i { display: block; height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1s linear; }
+    .pomo-actions { display: flex; gap: 10px; }
+
+    /* 倒计时 */
+    .goal-days { font-size: 32px; font-weight: 700; margin: 6px 0 14px; }
+    .goal-fields { display: flex; flex-direction: column; gap: 10px; }
+
+    /* 书签 */
+    .book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; min-width: 0; }
+    .book-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 15px;
+      background: var(--field); border: 1px solid var(--border); text-decoration: none; color: var(--text);
+      min-width: 0; transition: transform 0.2s, background 0.2s;
     }
-    .ghost-btn {
-      border: 1px solid var(--glass-border); color: var(--text); background: var(--chip);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-radius: 999px; padding: 8px 18px; cursor: pointer; font-size: 14px;
-      transition: transform 0.2s, background 0.2s;
+    .book-item:hover { transform: translateY(-2px); background: var(--chip); }
+    .book-letter {
+      width: 30px; height: 30px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2));
     }
-    .ghost-btn:hover { transform: translateY(-1px); background: var(--glass-strong); }
+    .book-meta { flex: 1; min-width: 0; overflow: hidden; }
+    .book-name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .book-url { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .book-del { border: none; background: none; color: var(--muted); cursor: pointer; width: 26px; height: 26px; border-radius: 8px; }
+    .book-del:hover { color: #ef4444; background: var(--chip); }
 
-    /* 计数 */
-    .count-num { font-size: 34px; font-weight: 700; color: var(--accent); margin-top: 6px; }
-
-    /* 关于 */
-    .about-card p { font-size: 15px; color: var(--text); }
-
-    footer {
-      text-align: center; color: var(--muted); font-size: 13px;
-      padding: 30px 0 40px; margin-top: 30px;
+    /* 速记 */
+    .note-area {
+      width: 100%; min-height: 120px; resize: vertical; border: 1px solid var(--border); border-radius: 15px;
+      background: var(--field); color: var(--text); padding: 13px 14px; font-size: 14.5px; outline: none; line-height: 1.7;
+      font-family: inherit;
     }
+    .note-area:focus { border-color: var(--accent); }
+    .note-meta { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+    /* 搜索 */
+    .search-engine { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .search-engine button {
+      border: 1px solid var(--border); background: var(--chip); color: var(--muted); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; cursor: pointer; transition: all 0.2s;
+    }
+    .search-engine button.active { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
+
+    /* 引言 */
+    .quote-box { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 16px; font-size: 15px; min-height: 58px; margin-bottom: 14px; }
+
+    .about-card p { font-size: 14.5px; color: var(--text); }
+
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 34px 0 42px; margin-top: 26px; }
   </style>
 </head>
 <body>
 
+  <!-- 折射滤镜：边缘把背景波纹推开，Chromium 生效，其余浏览器退回毛玻璃 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lg-refract" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise">
+        <animate attributeName="baseFrequency" dur="22s" values="0.008 0.012; 0.012 0.008; 0.008 0.012" repeatCount="indefinite" />
+      </feTurbulence>
+      <feGaussianBlur in="noise" stdDeviation="1.4" result="soft" />
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="22" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
   <div class="aurora" aria-hidden="true">
-    <span class="b1"></span><span class="b2"></span><span class="b3"></span>
+    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
   </div>
 
   <nav>
     <div class="nav-inner glass">
-      <div class="logo">我的主页</div>
+      <div class="brand"><span class="brand-mark"></span>我的主页</div>
       <div class="nav-links">
-        <a href="#home">首页</a>
-        <a href="#tools">小工具</a>
+        <a href="#tools">效率工具</a>
+        <a href="#note">速记</a>
         <a href="#about">关于</a>
-        <button class="theme-btn" id="themeToggle" type="button">🌙 深色</button>
+        <button class="icon-btn" id="themeToggle" type="button">🌙 深色</button>
       </div>
     </div>
   </nav>
 
-  <header class="hero" id="home">
-    <div class="avatar">你</div>
-    <h1>你的昵称</h1>
-    <p class="tagline">这里放一句属于你的签名，比如：爱折腾电脑和手机的中学生。</p>
-    <div class="clock" id="clock">--:--:--</div>
-    <div class="clock-date" id="clockDate"></div>
-  </header>
+  <div class="wrap">
+    <!-- 概览条 -->
+    <div class="overview glass">
+      <div>
+        <div class="greet" id="greet">你好</div>
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="clock-date" id="clockDate"></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="label">待办未完成</div><div class="value" id="statTodo">0</div></div>
+        <div class="stat"><div class="label">距目标</div><div class="value" id="statGoal">-- 天</div></div>
+        <div class="stat"><div class="label">访问次数</div><div class="value" id="visitCount">0</div></div>
+      </div>
+    </div>
 
-  <section id="tools" class="wrap">
-    <h2 class="section-title">小工具</h2>
-    <div class="grid">
+    <!-- 效率工具 -->
+    <section id="tools">
+      <div class="section-head">
+        <div class="section-title">效率工具</div>
+        <div class="section-hint">数据只保存在这台设备的浏览器里</div>
+      </div>
+      <div class="grid">
 
-      <!-- 待办清单 -->
-      <div class="card glass">
-        <h3>📝 我的待办清单</h3>
-        <div class="todo-input-row">
-          <input type="text" id="todoInput" placeholder="写点要做的事，回车添加" maxlength="60" />
-          <button type="button" id="todoAdd">添加</button>
+        <!-- 待办清单 -->
+        <div class="card glass">
+          <h3>📝 待办清单</h3>
+          <div class="row" style="margin-bottom:12px">
+            <input class="field-input" type="text" id="todoInput" placeholder="写点要做的事，回车添加" maxlength="60" />
+            <button class="btn-primary" type="button" id="todoAdd">添加</button>
+          </div>
+          <ul class="todo-list" id="todoList"></ul>
+          <p class="empty-tip" id="todoEmpty" hidden>还没有待办，先加一条吧。</p>
         </div>
-        <ul class="todo-list" id="todoList"></ul>
-        <p class="empty-tip" id="todoEmpty" hidden>还没有待办，先加一条吧。</p>
+
+        <!-- 专注计时 -->
+        <div class="card glass">
+          <h3>⏱️ 专注计时</h3>
+          <div class="pomo-time" id="pomoTime">25:00</div>
+          <div class="pomo-mode" id="pomoModeLabel">专注模式</div>
+          <div class="pomo-bar"><i id="pomoBar"></i></div>
+          <div class="pomo-actions">
+            <button class="btn-primary" type="button" id="pomoStart">开始</button>
+            <button class="btn-ghost" type="button" id="pomoReset">重置</button>
+            <button class="btn-ghost" type="button" id="pomoSwitch">切换短休</button>
+          </div>
+        </div>
+
+        <!-- 目标倒计时 -->
+        <div class="card glass">
+          <h3>🎯 目标倒计时</h3>
+          <div class="goal-days" id="goalDays">-- 天</div>
+          <div class="goal-fields">
+            <input class="field-input" type="text" id="goalLabel" placeholder="目标名称（如：中考）" maxlength="20" />
+            <input class="field-input" type="date" id="goalDate" />
+          </div>
+        </div>
+
+        <!-- 快捷书签 -->
+        <div class="card glass">
+          <h3>🔖 快捷书签</h3>
+          <div class="book-grid" id="bookGrid"></div>
+          <div class="row">
+            <input class="field-input" type="text" id="bmName" placeholder="名称" maxlength="16" />
+            <input class="field-input" type="text" id="bmUrl" placeholder="网址，如 example.com" />
+            <button class="btn-ghost" type="button" id="bmAdd">收藏</button>
+          </div>
+        </div>
+
+        <!-- 速记备忘 -->
+        <div class="card glass" id="note">
+          <h3>🗒️ 速记备忘</h3>
+          <textarea class="note-area" id="noteArea" placeholder="随手记点东西，自动保存到本地……"></textarea>
+          <div class="note-meta" id="noteMeta">内容保存在本机浏览器，不会上传</div>
+        </div>
+
+        <!-- 快速搜索 -->
+        <div class="card glass">
+          <h3>🔍 快速搜索</h3>
+          <div class="search-engine" id="engineRow">
+            <button type="button" data-engine="baidu" class="active">百度</button>
+            <button type="button" data-engine="bing">必应</button>
+            <button type="button" data-engine="bilibili">B站</button>
+            <button type="button" data-engine="sogou">搜狗</button>
+          </div>
+          <div class="row">
+            <input class="field-input" type="text" id="searchInput" placeholder="输入关键词，回车打开" />
+            <button class="btn-primary" type="button" id="searchGo">搜索</button>
+          </div>
+        </div>
+
+        <!-- 随机一句 -->
+        <div class="card glass">
+          <h3>💬 随机一句</h3>
+          <div class="quote-box" id="quoteBox">点下面按钮换一句。</div>
+          <button class="btn-ghost" type="button" id="quoteBtn">换一句</button>
+        </div>
+
+        <!-- 本站信息 -->
+        <div class="card glass">
+          <h3>📊 本站信息</h3>
+          <p>这台设备上累计打开次数（本地保存）：</p>
+          <div class="goal-days" style="color:var(--accent)" id="visitCount2">0</div>
+          <p>右上角按钮可切换深浅色主题，选择会自动记住。</p>
+        </div>
+
       </div>
+    </section>
 
-      <!-- 座右铭 -->
-      <div class="card glass">
-        <h3>💬 随机一句</h3>
-        <div class="quote-box" id="quoteBox">点下面按钮换一句。</div>
-        <button class="ghost-btn" type="button" id="quoteBtn">换一句</button>
+    <!-- 关于 -->
+    <section id="about">
+      <div class="section-head"><div class="section-title">关于</div></div>
+      <div class="card glass about-card">
+        <p>这里以后可以写：你喜欢的游戏、折腾过的数码设备、在学的东西……内容随时可以再改。</p>
       </div>
+    </section>
+  </div>
 
-      <!-- 访问计数 -->
-      <div class="card glass">
-        <h3>👀 本站被访问次数</h3>
-        <p>这台设备上累计打开次数（保存在本地浏览器）：</p>
-        <div class="count-num" id="visitCount">0</div>
-      </div>
-
-      <!-- 主题说明卡片 -->
-      <div class="card glass">
-        <h3>🎨 外观切换</h3>
-        <p>点右上角的「🌙 深色 / ☀️ 浅色」可以切换主题，选择会自动记住。</p>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="about" class="wrap">
-    <h2 class="section-title">关于我</h2>
-    <div class="card glass about-card">
-      <p>这里以后可以写：你喜欢的游戏、折腾过的数码设备、在学的东西……内容随时可以让我帮你改。</p>
-    </div>
-  </section>
-
-  <footer>
-    © <span id="year"></span> 你的昵称 · 用 HTML 做的个人主页
-  </footer>
+  <footer>© <span id="year"></span> · 本地静态主页</footer>
 
   <script>
     /* ===== 主题切换 ===== */
@@ -283,15 +399,22 @@
       themeToggle.textContent = theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
       localStorage.setItem('site_theme', theme);
     }
-    const savedTheme = localStorage.getItem('site_theme')
-      || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem('site_theme')
+      || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     themeToggle.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    /* ===== 实时时钟 ===== */
+    /* ===== 玻璃高光跟随指针 ===== */
+    document.querySelectorAll('.glass').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+
+    /* ===== 时钟 + 问候 ===== */
     function pad(n) { return String(n).padStart(2, '0'); }
     function tickClock() {
       const now = new Date();
@@ -300,63 +423,195 @@
       const week = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
       document.getElementById('clockDate').textContent =
         now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · 星期' + week;
+      const h = now.getHours();
+      const greet = h < 5 ? '夜深了' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好';
+      document.getElementById('greet').textContent = greet;
     }
     tickClock();
     setInterval(tickClock, 1000);
 
-    /* ===== 待办清单（localStorage 保存） ===== */
+    /* ===== 待办清单 ===== */
     const todoInput = document.getElementById('todoInput');
     const todoList = document.getElementById('todoList');
     const todoEmpty = document.getElementById('todoEmpty');
     let todos = JSON.parse(localStorage.getItem('site_todos') || '[]');
 
     function saveTodos() { localStorage.setItem('site_todos', JSON.stringify(todos)); }
-
     function renderTodos() {
       todoList.innerHTML = '';
       todoEmpty.hidden = todos.length > 0;
-      todos.forEach(function (item, idx) {
+      let left = 0;
+      todos.forEach((item, idx) => {
+        if (!item.done) left++;
         const li = document.createElement('li');
         if (item.done) li.classList.add('todo-done');
-
         const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = item.done;
-        cb.addEventListener('change', function () {
-          todos[idx].done = cb.checked;
-          saveTodos(); renderTodos();
-        });
-
+        cb.type = 'checkbox'; cb.checked = item.done;
+        cb.addEventListener('change', () => { todos[idx].done = cb.checked; saveTodos(); renderTodos(); });
         const span = document.createElement('span');
-        span.className = 'todo-text';
-        span.textContent = item.text;
-
+        span.className = 'todo-text'; span.textContent = item.text;
         const del = document.createElement('button');
-        del.className = 'todo-del';
-        del.textContent = '✕';
-        del.title = '删除';
-        del.addEventListener('click', function () {
-          todos.splice(idx, 1);
-          saveTodos(); renderTodos();
-        });
-
+        del.className = 'todo-del'; del.textContent = '✕'; del.title = '删除';
+        del.addEventListener('click', () => { todos.splice(idx, 1); saveTodos(); renderTodos(); });
         li.appendChild(cb); li.appendChild(span); li.appendChild(del);
         todoList.appendChild(li);
       });
+      document.getElementById('statTodo').textContent = left;
     }
-
     function addTodo() {
       const text = todoInput.value.trim();
       if (!text) return;
-      todos.push({ text: text, done: false });
-      todoInput.value = '';
-      saveTodos(); renderTodos();
+      todos.push({ text, done: false });
+      todoInput.value = ''; saveTodos(); renderTodos();
     }
     document.getElementById('todoAdd').addEventListener('click', addTodo);
-    todoInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') addTodo(); });
+    todoInput.addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
     renderTodos();
 
-    /* ===== 随机座右铭 ===== */
+    /* ===== 专注计时 ===== */
+    const POMO = { focus: 25 * 60, brk: 5 * 60 };
+    let pomoMode = localStorage.getItem('site_pomo_mode') === 'brk' ? 'brk' : 'focus';
+    let pomoSec = POMO[pomoMode];
+    let pomoTimer = null;
+    const pomoTime = document.getElementById('pomoTime');
+    const pomoBar = document.getElementById('pomoBar');
+    const pomoStartBtn = document.getElementById('pomoStart');
+
+    function renderPomo() {
+      const total = POMO[pomoMode];
+      pomoTime.textContent = pad(Math.floor(pomoSec / 60)) + ':' + pad(pomoSec % 60);
+      document.getElementById('pomoModeLabel').textContent = pomoMode === 'focus' ? '专注模式' : '短休模式';
+      document.getElementById('pomoSwitch').textContent = pomoMode === 'focus' ? '切换短休' : '切换专注';
+      pomoBar.style.width = (pomoSec / total * 100) + '%';
+    }
+    function stopPomo() { clearInterval(pomoTimer); pomoTimer = null; pomoStartBtn.textContent = '继续'; }
+    pomoStartBtn.addEventListener('click', () => {
+      if (pomoTimer) { stopPomo(); return; }
+      pomoStartBtn.textContent = '暂停';
+      pomoTimer = setInterval(() => {
+        pomoSec--;
+        if (pomoSec <= 0) {
+          stopPomo();
+          pomoMode = pomoMode === 'focus' ? 'brk' : 'focus';
+          localStorage.setItem('site_pomo_mode', pomoMode);
+          pomoSec = POMO[pomoMode];
+          alert('时间到，切换到' + (pomoMode === 'focus' ? '专注' : '短休') + '！');
+        }
+        renderPomo();
+      }, 1000);
+    });
+    document.getElementById('pomoReset').addEventListener('click', () => {
+      stopPomo(); pomoSec = POMO[pomoMode]; pomoStartBtn.textContent = '开始'; renderPomo();
+    });
+    document.getElementById('pomoSwitch').addEventListener('click', () => {
+      pomoMode = pomoMode === 'focus' ? 'brk' : 'focus';
+      localStorage.setItem('site_pomo_mode', pomoMode);
+      stopPomo(); pomoSec = POMO[pomoMode]; pomoStartBtn.textContent = '开始'; renderPomo();
+    });
+    renderPomo();
+
+    /* ===== 目标倒计时 ===== */
+    let goal = JSON.parse(localStorage.getItem('site_goal') || 'null');
+    const goalLabel = document.getElementById('goalLabel');
+    const goalDate = document.getElementById('goalDate');
+    function renderGoal() {
+      const el = document.getElementById('goalDays');
+      const stat = document.getElementById('statGoal');
+      if (!goal || !goal.date) { el.textContent = '-- 天'; stat.textContent = '-- 天'; return; }
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const t = new Date(goal.date); t.setHours(0, 0, 0, 0);
+      const diff = Math.round((t - now) / 86400000);
+      const txt = diff >= 0 ? diff + ' 天' : '已过 ' + Math.abs(diff) + ' 天';
+      el.textContent = goal.label ? goal.label + ' · ' + txt : txt;
+      stat.textContent = txt;
+    }
+    function saveGoal() {
+      goal = { label: goalLabel.value.trim(), date: goalDate.value };
+      localStorage.setItem('site_goal', JSON.stringify(goal));
+      renderGoal();
+    }
+    if (goal) { goalLabel.value = goal.label || ''; goalDate.value = goal.date || ''; }
+    goalLabel.addEventListener('input', saveGoal);
+    goalDate.addEventListener('change', saveGoal);
+    renderGoal();
+
+    /* ===== 快捷书签 ===== */
+    const DEFAULTS = [
+      { name: '百度', url: 'https://www.baidu.com' },
+      { name: '哔哩哔哩', url: 'https://www.bilibili.com' },
+      { name: 'GitHub', url: 'https://github.com' },
+      { name: '必应', url: 'https://www.bing.com' }
+    ];
+    let bookmarks = JSON.parse(localStorage.getItem('site_bookmarks') || 'null') || DEFAULTS;
+    function saveBook() { localStorage.setItem('site_bookmarks', JSON.stringify(bookmarks)); }
+    function normalizeUrl(u) {
+      u = u.trim();
+      if (!u) return '';
+      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      return u;
+    }
+    function renderBook() {
+      const grid = document.getElementById('bookGrid');
+      grid.innerHTML = '';
+      bookmarks.forEach((b, i) => {
+        const a = document.createElement('a');
+        a.className = 'book-item'; a.href = b.url; a.target = '_blank'; a.rel = 'noopener';
+        const letter = document.createElement('span');
+        letter.className = 'book-letter'; letter.textContent = b.name.slice(0, 1).toUpperCase();
+        const meta = document.createElement('span'); meta.className = 'book-meta';
+        const n = document.createElement('span'); n.className = 'book-name'; n.textContent = b.name;
+        const u = document.createElement('span'); u.className = 'book-url'; u.textContent = b.url;
+        meta.appendChild(n); meta.appendChild(u);
+        const del = document.createElement('button');
+        del.className = 'book-del'; del.textContent = '✕'; del.title = '删除';
+        del.addEventListener('click', e => { e.preventDefault(); bookmarks.splice(i, 1); saveBook(); renderBook(); });
+        a.appendChild(letter); a.appendChild(meta); a.appendChild(del);
+        grid.appendChild(a);
+      });
+    }
+    document.getElementById('bmAdd').addEventListener('click', () => {
+      const name = document.getElementById('bmName').value.trim();
+      const url = normalizeUrl(document.getElementById('bmUrl').value);
+      if (!name || !url) return;
+      bookmarks.push({ name, url });
+      document.getElementById('bmName').value = ''; document.getElementById('bmUrl').value = '';
+      saveBook(); renderBook();
+    });
+    renderBook();
+
+    /* ===== 速记备忘 ===== */
+    const noteArea = document.getElementById('noteArea');
+    noteArea.value = localStorage.getItem('site_note') || '';
+    noteArea.addEventListener('input', () => {
+      localStorage.setItem('site_note', noteArea.value);
+      document.getElementById('noteMeta').textContent = '已自动保存 · ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+    });
+
+    /* ===== 快速搜索 ===== */
+    const ENGINES = {
+      baidu: 'https://www.baidu.com/s?wd=',
+      bing: 'https://www.bing.com/search?q=',
+      bilibili: 'https://search.bilibili.com/all?keyword=',
+      sogou: 'https://www.sogou.com/web?query='
+    };
+    let engine = localStorage.getItem('site_engine') || 'baidu';
+    const engineRow = document.getElementById('engineRow');
+    function syncEngineBtn() {
+      engineRow.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.engine === engine));
+    }
+    engineRow.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => { engine = b.dataset.engine; localStorage.setItem('site_engine', engine); syncEngineBtn(); });
+    });
+    syncEngineBtn();
+    function doSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) return;
+      window.open(ENGINES[engine] + encodeURIComponent(q), '_blank', 'noopener');
+    }
+    document.getElementById('searchGo').addEventListener('click', doSearch);
+    document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+    /* ===== 随机一句 ===== */
     const quotes = [
       '慢慢来，比较快。',
       '今天的折腾，都是明天的经验。',
@@ -366,7 +621,7 @@
       '先完成，再完美。',
       '遇到不会的很正常，弄懂它就好。'
     ];
-    document.getElementById('quoteBtn').addEventListener('click', function () {
+    document.getElementById('quoteBtn').addEventListener('click', () => {
       let q;
       do { q = quotes[Math.floor(Math.random() * quotes.length)]; }
       while (quotes.length > 1 && q === document.getElementById('quoteBox').textContent);
@@ -378,8 +633,8 @@
     count += 1;
     localStorage.setItem('site_visit_count', String(count));
     document.getElementById('visitCount').textContent = count;
+    document.getElementById('visitCount2').textContent = count;
 
-    /* ===== 页脚年份 ===== */
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
