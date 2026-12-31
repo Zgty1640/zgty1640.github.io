@@ -148,7 +148,12 @@
     .section-hint { color: var(--muted); font-size: 13px; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .clock { font-size: 36px; } }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; } .clock { font-size: 36px; }
+      .nav-inner { flex-wrap: wrap; gap: 8px; }
+      .nav-links { flex-wrap: wrap; }
+      .nav-links a { padding: 6px 10px; font-size: 13px; }
+    }
 
     .card { padding: 22px; transition: transform 0.25s ease, border-color 0.25s ease; }
     .card:hover { transform: translateY(-3px); border-color: var(--hi); }
@@ -240,6 +245,44 @@
 
     .about-card p { font-size: 14.5px; color: var(--text); }
 
+    /* ============ 热门应用 ============ */
+    .app-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .app-chips .chip {
+      border: 1px solid var(--border); background: var(--chip); color: var(--muted);
+      border-radius: 999px; padding: 7px 16px; font-size: 13.5px; cursor: pointer; transition: all 0.2s;
+    }
+    .app-chips .chip:hover { color: var(--text); background: var(--field); }
+    .app-chips .chip.active {
+      color: #fff; border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .app-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .app-grid { grid-template-columns: 1fr; } }
+    .app-card { padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .app-card:hover { transform: translateY(-3px); border-color: var(--hi); }
+    .app-top { display: flex; gap: 14px; align-items: center; }
+    .app-icon {
+      width: 60px; height: 60px; border-radius: 18px; flex: none; object-fit: cover;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+    .app-main { min-width: 0; flex: 1; }
+    .app-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .app-name { font-size: 16px; font-weight: 700; }
+    .badge { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .badge.ios { background: var(--soft); color: var(--accent); }
+    .app-meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .app-desc { color: var(--muted); font-size: 13.5px; flex: 1; }
+    .app-btn {
+      margin-top: auto; text-align: center; text-decoration: none; border-radius: 13px;
+      padding: 10px 14px; font-size: 14px; color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px rgba(37, 99, 235, 0.26);
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .app-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
     footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 34px 0 42px; margin-top: 26px; }
   </style>
 </head>
@@ -264,6 +307,7 @@
     <div class="nav-inner glass">
       <div class="brand"><span class="brand-mark"></span>我的主页</div>
       <div class="nav-links">
+        <a href="#apps">热门应用</a>
         <a href="#tools">效率工具</a>
         <a href="#note">速记</a>
         <a href="#about">关于</a>
@@ -286,6 +330,168 @@
         <div class="stat"><div class="label">访问次数</div><div class="value" id="visitCount">0</div></div>
       </div>
     </div>
+
+    <!-- 热门应用 -->
+    <section id="apps">
+      <div class="section-head">
+        <div class="section-title">热门应用</div>
+        <div class="section-hint">点击「官方下载」前往正版应用商店或官网，双端均可安装</div>
+      </div>
+      <div class="app-chips" id="appChips">
+        <button type="button" class="chip active" data-cat="all">全部</button>
+        <button type="button" class="chip" data-cat="social">社交</button>
+        <button type="button" class="chip" data-cat="media">影音</button>
+        <button type="button" class="chip" data-cat="tool">工具</button>
+        <button type="button" class="chip" data-cat="game">游戏</button>
+      </div>
+      <div class="app-grid">
+
+        <article class="app-card glass" data-cat="social">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A16xbe5dXoO9x7x51EhcmRpQnkf" alt="微信" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">微信</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">社交聊天 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">国民级社交应用，聊天、语音视频、朋友圈、支付与小程序一应俱全，日常沟通离不开。</p>
+          <a class="app-btn" href="https://weixin.qq.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="social">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HIw5br7ZzorF9pxBya8cByZZnyL" alt="QQ" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">QQ</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">社交聊天 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">腾讯老牌即时通讯，聊天、群聊、文件传输、QQ 空间与丰富的个性化装扮，同学朋友常用。</p>
+          <a class="app-btn" href="https://im.qq.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="social">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LCi5bbl91o6WmhxzLKAcRKPYnie" alt="抖音" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">抖音</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">短视频 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">热门短视频平台，刷视频、看直播、拍同款，海量搞笑、知识与生活内容随时随地刷。</p>
+          <a class="app-btn" href="https://www.douyin.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="social">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CC1zbHb73o09pDxUdG5cweufnXe" alt="小红书" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">小红书</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">生活社区 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">潮流生活社区，穿搭、美食、旅行、好物攻略都能搜到，分享种草与踩雷经验的聚集地。</p>
+          <a class="app-btn" href="https://www.xiaohongshu.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="social">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UfR4bRfu4oQsZ0xhQfncmZPAnLb" alt="哔哩哔哩" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">哔哩哔哩</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">视频社区 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">年轻人聚集的视频社区，番剧、游戏、知识、鬼畜与 UP 主创作一应俱全，弹幕氛围浓厚。</p>
+          <a class="app-btn" href="https://www.bilibili.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="media">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DlXfbOki2oQAemxCeNEcXrkrnZb" alt="网易云音乐" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">网易云音乐</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">在线音乐 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">以乐评和推荐歌单见长的音乐平台，海量曲库、每日推荐与私人雷达，听歌看评论两不误。</p>
+          <a class="app-btn" href="https://music.163.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="tool">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KwkibtHwxoOCVzxlCkncSZlSnEc" alt="支付宝" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">支付宝</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">生活服务 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">生活服务与支付平台，付款、缴费、出行、外卖、理财一站搞定，日常消费离不开它。</p>
+          <a class="app-btn" href="https://www.alipay.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="tool">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DSN0bv2r7oIkm9xszmrcsO1GnKd" alt="高德地图" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">高德地图</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">导航出行 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">专业手机地图导航，驾车、步行、公交路线规划与实时路况，找地点、看路况出行必备。</p>
+          <a class="app-btn" href="https://www.amap.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="game">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FNFNbtMAjocYwsxT9jAco2rsnZW" alt="王者荣耀" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">王者荣耀</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">5v5 竞技 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">腾讯 5v5 公平竞技手游，海量英雄组队推塔，配合队友一波团战翻盘，随时随地开黑。</p>
+          <a class="app-btn" href="https://pvp.qq.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="game">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KLkLb0wX1oizZPxhqxJc45dbnSe" alt="和平精英" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">和平精英</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">战术射击 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">腾讯战术竞技射击手游，百人空投、实景战场，组队搜物资、刚枪决赛圈，体验吃鸡快感。</p>
+          <a class="app-btn" href="https://gp.qq.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="game">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N30AboyVPoQU0XxAkaEcwnUYnag" alt="我的世界" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">我的世界</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">沙盒建造 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">经典方块沙盒游戏，自由建造与探索，砍树挖矿、盖房子，单人冒险或和朋友联机都能玩。</p>
+          <a class="app-btn" href="https://mc.163.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+        <article class="app-card glass" data-cat="game">
+          <div class="app-top">
+            <img class="app-icon" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NizIbliDYonO01x7B6nc5WRbnBf" alt="蛋仔派对" />
+            <div class="app-main">
+              <div class="app-name-row"><span class="app-name">蛋仔派对</span><span class="badge ios">iOS</span><span class="badge">安卓</span></div>
+              <div class="app-meta">派对闯关 · 双端</div>
+            </div>
+          </div>
+          <p class="app-desc">网易潮玩派对游戏，圆滚滚蛋仔组队闯关，趣味地图、多人乱斗与 DIY 乐园，轻松又上头。</p>
+          <a class="app-btn" href="https://party.163.com/" target="_blank" rel="noopener">官方下载</a>
+        </article>
+
+      </div>
+    </section>
 
     <!-- 效率工具 -->
     <section id="tools">
@@ -610,6 +816,20 @@
     }
     document.getElementById('searchGo').addEventListener('click', doSearch);
     document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+    /* ===== 应用分类筛选 ===== */
+    const appChips = document.getElementById('appChips');
+    const appCards = document.querySelectorAll('.app-card');
+    appChips.addEventListener('click', e => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      appChips.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const cat = b.dataset.cat;
+      appCards.forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
 
     /* ===== 随机一句 ===== */
     const quotes = [
