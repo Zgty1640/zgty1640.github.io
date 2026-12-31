@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- ===== SEO：以后公开托管后，搜索引擎靠这些信息收录 ===== -->
+  <!-- ===== SEO：搜索引擎靠这些信息收录 ===== -->
   <title>我的个人主页</title>
   <meta name="description" content="这是我的个人主页，记录我的爱好、折腾和一些小工具。" />
   <meta name="keywords" content="个人主页, 爱好, 折腾记录" />
@@ -13,104 +13,156 @@
   <style>
     /* ===== 主题变量 ===== */
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #dfe7f5;
+      --text: #0b1220;
+      --muted: rgba(11, 18, 32, 0.62);
+      --glass: rgba(255, 255, 255, 0.22);
+      --glass-strong: rgba(255, 255, 255, 0.32);
+      --glass-border: rgba(255, 255, 255, 0.55);
+      --glass-hi: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 12px 32px rgba(30, 41, 59, 0.18);
       --accent: #2563eb;
-      --accent-soft: #dbeafe;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --accent-soft: rgba(37, 99, 235, 0.16);
+      --chip: rgba(255, 255, 255, 0.28);
     }
     [data-theme="dark"] {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --border: #334155;
-      --accent: #60a5fa;
-      --accent-soft: #1e3a5f;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --bg: #0b1020;
+      --text: #eef2ff;
+      --muted: rgba(235, 240, 255, 0.6);
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-hi: rgba(255, 255, 255, 0.18);
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      --accent: #7dd3fc;
+      --accent-soft: rgba(125, 211, 252, 0.14);
+      --chip: rgba(255, 255, 255, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, "SF Pro Rounded", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      transition: background 0.3s, color 0.3s;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s, color 0.35s;
+    }
+
+    /* ===== 背景光晕（让毛玻璃有东西可透） ===== */
+    .aurora {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    }
+    .aurora span {
+      position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.7;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .aurora .b1 { width: 460px; height: 460px; top: -120px; left: -100px; background: #7dd3fc; }
+    .aurora .b2 { width: 420px; height: 420px; top: 20%; right: -120px; background: #c4b5fd; animation-delay: -6s; }
+    .aurora .b3 { width: 380px; height: 380px; bottom: -120px; left: 25%; background: #93c5fd; animation-delay: -12s; }
+    [data-theme="dark"] .aurora span { opacity: 0.45; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.12); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aurora span { animation: none; }
     }
 
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
+    /* ===== 液态玻璃基底 ===== */
+    .glass {
+      position: relative; overflow: hidden;
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+    }
+    /* 对角光泽层 */
+    .glass::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.28), transparent 42%, transparent 62%, rgba(255,255,255,0.08));
+      mix-blend-mode: screen;
+    }
+
     /* ===== 顶部导航 ===== */
     nav {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
+      position: sticky; top: 12px; z-index: 10;
+      max-width: 960px; margin: 12px auto 0; padding: 0 20px;
     }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 20px; max-width: 960px; margin: 0 auto;
+      padding: 12px 18px; border-radius: 22px;
     }
-    .logo { font-weight: 700; font-size: 18px; }
+    .logo { font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
     .nav-links { display: flex; gap: 18px; align-items: center; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { color: var(--text); }
 
     .theme-btn {
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 14px;
+      border: 1px solid var(--glass-border); background: var(--chip); color: var(--text);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px; padding: 7px 15px; cursor: pointer; font-size: 14px;
+      transition: transform 0.2s, background 0.2s;
     }
-    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-btn:hover { transform: translateY(-1px); background: var(--glass-strong); }
 
     /* ===== Hero ===== */
-    header.hero {
-      padding: 70px 0 40px; text-align: center;
-    }
+    header.hero { padding: 64px 0 36px; text-align: center; }
     .avatar {
-      width: 96px; height: 96px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      width: 96px; height: 96px; border-radius: 30%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 36px; font-weight: 700; color: #fff; margin: 0 auto 20px;
+      font-size: 36px; font-weight: 700; color: #fff; margin: 0 auto 22px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 16px 32px rgba(37, 99, 235, 0.3);
     }
-    h1 { font-size: 32px; margin-bottom: 10px; }
+    h1 { font-size: 32px; margin-bottom: 10px; letter-spacing: 0.01em; }
     .tagline { color: var(--muted); font-size: 17px; }
-    .clock { margin-top: 18px; font-size: 20px; font-variant-numeric: tabular-nums; color: var(--accent); }
-    .clock-date { color: var(--muted); font-size: 14px; }
+    .clock {
+      margin-top: 20px; display: inline-block; padding: 10px 22px; border-radius: 18px;
+      font-size: 20px; font-variant-numeric: tabular-nums; color: var(--text);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: var(--glass); border: 1px solid var(--glass-border);
+    }
+    .clock-date { color: var(--muted); font-size: 14px; margin-top: 10px; }
 
     /* ===== 卡片 ===== */
-    section { padding: 30px 0; }
-    .section-title { font-size: 22px; margin-bottom: 20px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
-    }
+    section { padding: 28px 0; }
+    .section-title { font-size: 22px; margin-bottom: 20px; padding-left: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
 
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
-    }
+    .card { border-radius: 24px; padding: 24px; }
     .card h3 { font-size: 17px; margin-bottom: 14px; }
     .card p { color: var(--muted); font-size: 14px; }
 
     /* 待办清单 */
     .todo-input-row { display: flex; gap: 10px; margin-bottom: 14px; }
     .todo-input-row input {
-      flex: 1; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; background: var(--bg); color: var(--text); font-size: 15px;
+      flex: 1; padding: 11px 14px; border: 1px solid var(--glass-border);
+      border-radius: 16px; background: var(--glass); color: var(--text);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 15px;
+      outline: none;
     }
+    .todo-input-row input::placeholder { color: var(--muted); }
+    .todo-input-row input:focus { border-color: var(--accent); }
     .todo-input-row button {
-      padding: 10px 16px; border: none; border-radius: 10px;
+      padding: 11px 18px; border: 1px solid var(--glass-border); border-radius: 16px;
       background: var(--accent); color: #fff; cursor: pointer; font-size: 15px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); transition: transform 0.2s, filter 0.2s;
     }
+    .todo-input-row button:hover { transform: translateY(-1px); filter: brightness(1.08); }
     .todo-list { list-style: none; }
     .todo-list li {
-      display: flex; align-items: center; gap: 10px; padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
+      display: flex; align-items: center; gap: 10px; padding: 11px 4px;
+      border-bottom: 1px solid var(--glass-border);
     }
     .todo-list li:last-child { border-bottom: none; }
     .todo-list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
@@ -118,36 +170,44 @@
     .todo-done .todo-text { text-decoration: line-through; color: var(--muted); }
     .todo-del {
       border: none; background: none; color: var(--muted); cursor: pointer; font-size: 16px;
+      width: 28px; height: 28px; border-radius: 10px;
     }
-    .todo-del:hover { color: #ef4444; }
-    .empty-tip { color: var(--muted); font-size: 14px; padding: 8px 0; }
+    .todo-del:hover { color: #ef4444; background: var(--chip); }
+    .empty-tip { color: var(--muted); font-size: 14px; padding: 8px 4px; }
 
     /* 座右铭 */
     .quote-box {
-      background: var(--accent-soft); border-radius: 12px; padding: 18px;
-      font-size: 16px; margin-bottom: 14px; min-height: 52px;
+      background: var(--accent-soft); border: 1px solid var(--glass-border);
+      border-radius: 18px; padding: 18px; font-size: 16px; margin-bottom: 14px; min-height: 52px;
     }
     .ghost-btn {
-      border: 1px solid var(--accent); color: var(--accent); background: none;
-      border-radius: 10px; padding: 8px 16px; cursor: pointer; font-size: 14px;
+      border: 1px solid var(--glass-border); color: var(--text); background: var(--chip);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px; padding: 8px 18px; cursor: pointer; font-size: 14px;
+      transition: transform 0.2s, background 0.2s;
     }
+    .ghost-btn:hover { transform: translateY(-1px); background: var(--glass-strong); }
 
     /* 计数 */
-    .count-num { font-size: 34px; font-weight: 700; color: var(--accent); }
+    .count-num { font-size: 34px; font-weight: 700; color: var(--accent); margin-top: 6px; }
 
     /* 关于 */
     .about-card p { font-size: 15px; color: var(--text); }
 
     footer {
       text-align: center; color: var(--muted); font-size: 13px;
-      padding: 30px 0 40px; border-top: 1px solid var(--border); margin-top: 30px;
+      padding: 30px 0 40px; margin-top: 30px;
     }
   </style>
 </head>
 <body>
 
+  <div class="aurora" aria-hidden="true">
+    <span class="b1"></span><span class="b2"></span><span class="b3"></span>
+  </div>
+
   <nav>
-    <div class="nav-inner">
+    <div class="nav-inner glass">
       <div class="logo">我的主页</div>
       <div class="nav-links">
         <a href="#home">首页</a>
@@ -171,7 +231,7 @@
     <div class="grid">
 
       <!-- 待办清单 -->
-      <div class="card">
+      <div class="card glass">
         <h3>📝 我的待办清单</h3>
         <div class="todo-input-row">
           <input type="text" id="todoInput" placeholder="写点要做的事，回车添加" maxlength="60" />
@@ -182,21 +242,21 @@
       </div>
 
       <!-- 座右铭 -->
-      <div class="card">
+      <div class="card glass">
         <h3>💬 随机一句</h3>
         <div class="quote-box" id="quoteBox">点下面按钮换一句。</div>
         <button class="ghost-btn" type="button" id="quoteBtn">换一句</button>
       </div>
 
       <!-- 访问计数 -->
-      <div class="card">
+      <div class="card glass">
         <h3>👀 本站被访问次数</h3>
         <p>这台设备上累计打开次数（保存在本地浏览器）：</p>
         <div class="count-num" id="visitCount">0</div>
       </div>
 
       <!-- 主题说明卡片 -->
-      <div class="card">
+      <div class="card glass">
         <h3>🎨 外观切换</h3>
         <p>点右上角的「🌙 深色 / ☀️ 浅色」可以切换主题，选择会自动记住。</p>
       </div>
@@ -206,7 +266,7 @@
 
   <section id="about" class="wrap">
     <h2 class="section-title">关于我</h2>
-    <div class="card about-card">
+    <div class="card glass about-card">
       <p>这里以后可以写：你喜欢的游戏、折腾过的数码设备、在学的东西……内容随时可以让我帮你改。</p>
     </div>
   </section>
